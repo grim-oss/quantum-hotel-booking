@@ -1,0 +1,26 @@
+# 5. quantum-core-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: quantum-core-service
+  namespace: quantum-hotel
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+    service.beta.kubernetes.io/aws-load-balancer-internal: "true"
+spec:
+  selector:
+    thread: quantum-core
+  ports:
+  - name: quantum-api
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  - name: quantum-metrics
+    port: 9100
+    targetPort: 9100
+    protocol: TCP
+  - name: entanglement
+    port: 7777
+    targetPort: 7777
+    protocol: TCP
+  type: ClusterIP

@@ -1,0 +1,149 @@
+# 2. configmaps.yaml - Centralized configuration for all threads
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quantum-core-config
+  namespace: quantum-hotel
+data:
+  quantum-threads.yml: |
+    threads:
+      quantum:
+        qubits: 2048
+        entanglement: full
+        connects_to:
+          - ai-thread
+          - blockchain-thread
+          - spatial-iot-thread
+          - apps-thread
+      ai:
+        models:
+          - eva-personal-assistant
+          - quantum-emotion-detector
+          - fraud-detection-model
+        quantum_enhanced: true
+        max_memory_qubits: 512
+      blockchain:
+        networks:
+          - ethereum
+          - solana
+          - polygon
+        quantum_safe: true
+        nft_standard: ERC-721
+      spatial-iot:
+        devices_per_room: 8
+        ar_vr_enabled: true
+        quantum_physics: true
+      apps:
+        languages:
+          - en
+          - or
+          - so
+          - tr
+          - am
+        wasm_enabled: true
+        quantum_ui: true
+
+  thread-connections.yml: |
+    connections:
+      - from: quantum-core
+        to: ai-thread
+        channels:
+          - consciousness-channel
+          - memory-qubits
+          - emotion-qubits
+          - wisdom-qubits
+        max_bandwidth: 10Gbps
+        quantum_encrypted: true
+      
+      - from: quantum-core
+        to: blockchain-thread
+        channels:
+          - quantum-proof-channel
+          - nft-minting-channel
+          - smart-contract-channel
+        lattice_crypto: true
+      
+      - from: ai-thread
+        to: blockchain-thread
+        channels:
+          - ai-nft-minting
+          - fraud-detection
+          - experience-storage
+      
+      - from: spatial-iot-thread
+        to: quantum-core
+        channels:
+          - room-superposition
+          - iot-entanglement
+          - ar-vr-stream
+        real_time: true
+      
+      - from: apps-thread
+        to: all-threads
+        channels:
+          - user-interaction
+          - quantum-state-display
+          - admin-monitoring
+
+  quantum-gates-config.yml: |
+    gates:
+      hadamard:
+        matrix: [[0.707, 0.707], [0.707, -0.707]]
+        complexity: O(1)
+        thread_usage:
+          quantum: true
+          ai: true
+      
+      cnot:
+        matrix: [[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+        entanglement: true
+        thread_usage:
+          quantum: true
+          blockchain: true
+      
+      toffoli:
+        matrix: 8x8
+        multi_qubit: true
+        thread_usage:
+          spatial-iot: true
+          ai: true
+      
+      grover:
+        oracle_implementation: custom
+        amplification_steps: 2
+        thread_usage:
+          apps: true
+          quantum: true
+
+  deployment-scaling.yml: |
+    scaling:
+      quantum-core:
+        min_replicas: 3
+        max_replicas: 12
+        target_cpu: 70
+        target_memory: 80
+        quantum_qubits_per_pod: 512
+      
+      ai-thread:
+        min_replicas: 4
+        max_replicas: 20
+        target_requests_per_second: 1000
+        model_loading: lazy
+      
+      blockchain-thread:
+        min_replicas: 3
+        max_replicas: 10
+        target_transactions: 500
+        gas_price_monitor: true
+      
+      spatial-iot-thread:
+        min_replicas: 5
+        max_replicas: 50
+        devices_per_pod: 100
+        ar_vr_streams: 10
+      
+      apps-thread:
+        min_replicas: 3
+        max_replicas: 30
+        target_users: 10000
+        locales: 5

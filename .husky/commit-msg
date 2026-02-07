@@ -1,0 +1,63 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Quantum Commit Message Format
+# Format: [THREAD]⚛️|🤖|⛓️|🌐: description
+
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Quantum commit pattern validation
+QUANTUM_PATTERN="^\[(QUANTUM|AI|BLOCKCHAIN|SPATIAL|THREAD)\] (⚛️|🤖|⛓️|🌐|🔗): .+$"
+
+# Special quantum commit types
+QUANTUM_TYPES=(
+    "ENTANGLE"      # Quantum entanglement between threads
+    "SUPERPOSITION" # Multiple thread states
+    "COLLAPSE"      # Measurement/collapse
+    "TELEPORT"      # State transfer between threads
+    "BELL"          # Bell pair creation
+    "HADAMARD"      # Superposition gate
+    "CNOT"          # Entanglement gate
+)
+
+if [[ ! "$COMMIT_MSG" =~ $QUANTUM_PATTERN ]] && [[ ! "$COMMIT_MSG" =~ ^(QUANTUM|AI|BLOCKCHAIN|SPATIAL)-[0-9]+: ]]; then
+    echo "❌ Invalid quantum commit message format!"
+    echo ""
+    echo "📚 QUANTUM COMMIT FORMAT GUIDE:"
+    echo ""
+    echo "🔹 Thread-Specific:"
+    echo "   [QUANTUM]⚛️: Add quantum superposition manager"
+    echo "   [AI]🤖: Implement emotion detection with quantum neural network"
+    echo "   [BLOCKCHAIN]⛓️: Add quantum-proof NFT smart contract"
+    echo "   [SPATIAL]🌐: Implement quantum room superposition"
+    echo "   [THREAD]🔗: Entangle AI and blockchain threads"
+    echo ""
+    echo "🔹 Quantum Operation Types:"
+    echo "   [ENTANGLE]: Create Bell pair between threads"
+    echo "   [SUPERPOSITION]: Multiple states in quantum register"
+    echo "   [COLLAPSE]: Measure quantum state"
+    echo "   [TELEPORT]: Transfer state between systems"
+    echo ""
+    echo "🔹 Jira/Ticket Integration:"
+    echo "   QUANTUM-123: Fix quantum circuit optimization"
+    echo "   AI-456: Add quantum sentiment analysis"
+    echo ""
+    echo "📝 Your message was:"
+    echo "   $COMMIT_MSG"
+    exit 1
+fi
+
+# Check for quantum-specific keywords
+if grep -q -E "(entanglement|superposition|quantum|qubit|bell pair|hadamard)" <<< "$COMMIT_MSG"; then
+    echo "⚛️  Quantum operation detected! Running additional validations..."
+    pnpm run quantum:commit-check "$COMMIT_MSG"
+fi
+
+# Thread dependency validation
+if [[ "$COMMIT_MSG" =~ \[THREAD\] ]]; then
+    echo "🔗 Thread commit detected, validating dependencies..."
+    pnpm run validate:thread-deps
+fi
+
+echo "✅ Quantum commit message validated!"

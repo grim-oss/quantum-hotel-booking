@@ -1,0 +1,467 @@
+/* ==========================================================================
+   QUANTUM DARK MODE - Dark theme variations for quantum interface
+   ========================================================================== */
+
+/* Dark Mode Root Variables */
+[data-theme="dark"],
+:root.dark-mode {
+  /* Core Colors */
+  --quantum-blue: #00f3ff;
+  --quantum-purple: #9d00ff;
+  --quantum-pink: #ff00e6;
+  --quantum-green: #00ff9d;
+  --quantum-void: #0a0a0f;
+  --quantum-matter: #1a1a2e;
+  --quantum-energy: #2a2a4e;
+  --quantum-entanglement: rgba(157, 0, 255, 0.3);
+  
+  /* Backgrounds */
+  --bg-primary: #0a0a0f;
+  --bg-secondary: #1a1a2e;
+  --bg-tertiary: #2a2a4e;
+  
+  /* Text Colors */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  
+  /* Border Colors */
+  --border-primary: rgba(255, 255, 255, 0.1);
+  --border-secondary: rgba(255, 255, 255, 0.2);
+  --border-quantum: var(--quantum-blue);
+  
+  /* Shadows */
+  --shadow-quantum: 0 0 30px rgba(0, 243, 255, 0.3),
+                    0 0 60px rgba(157, 0, 255, 0.2),
+                    0 0 90px rgba(255, 0, 230, 0.1);
+  
+  /* Modal Background */
+  --modal-backdrop: rgba(10, 10, 15, 0.95);
+  
+  /* Card Backgrounds */
+  --card-bg: var(--bg-secondary);
+  
+  /* Input Backgrounds */
+  --input-bg: rgba(255, 255, 255, 0.05);
+  
+  /* Table Backgrounds */
+  --table-bg: var(--bg-secondary);
+  --table-stripe: rgba(255, 255, 255, 0.02);
+  
+  /* Toggle Background */
+  --toggle-bg: var(--bg-tertiary);
+  
+  /* Chip Background */
+  --chip-bg: var(--bg-tertiary);
+}
+
+/* Dark Mode Overrides */
+.dark-mode body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.dark-mode body::before {
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(157, 0, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 0, 230, 0.03) 0%, transparent 50%);
+}
+
+.dark-mode .quantum-glass {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .card-glass {
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .navbar {
+  background: rgba(10, 10, 15, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .modal-overlay {
+  background: rgba(10, 10, 15, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.dark-mode .modal {
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .table {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .table th {
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .table tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.dark-mode .table tr:hover {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.dark-mode .input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.dark-mode .input:focus {
+  border-color: var(--quantum-blue);
+  box-shadow: 0 0 0 3px rgba(0, 243, 255, 0.1);
+}
+
+.dark-mode .btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .btn-outline:hover {
+  border-color: var(--quantum-blue);
+  color: var(--quantum-blue);
+}
+
+.dark-mode .search-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.dark-mode .search-input:focus {
+  border-color: var(--quantum-blue);
+  box-shadow: var(--shadow-quantum);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .search-suggestions {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .search-suggestion-item:hover {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.dark-mode .search-filter-chip {
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .search-filter-chip:hover {
+  border-color: var(--quantum-blue);
+  color: var(--quantum-blue);
+}
+
+.dark-mode .search-filter-chip.active {
+  background: rgba(0, 243, 255, 0.1);
+  border-color: var(--quantum-blue);
+  color: var(--quantum-blue);
+}
+
+.dark-mode .hotel-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .hotel-card:hover {
+  border-color: var(--quantum-blue);
+}
+
+.dark-mode .hotel-card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .dashboard-sidebar {
+  background: var(--bg-secondary);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .dashboard-sidebar-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .dashboard-nav-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .dashboard-nav-item.active {
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.dark-mode .dashboard-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .dashboard-card:hover {
+  border-color: var(--quantum-blue);
+}
+
+.dark-mode .quantum-notification {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-timeline-item-content {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-timeline-item-feature {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-pricing-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-pricing-card-popular {
+  border-color: var(--quantum-blue);
+}
+
+.dark-mode .quantum-stats-card {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-stats-card-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-empty-state-icon {
+  color: var(--quantum-blue);
+  opacity: 0.5;
+}
+
+.dark-mode .toast {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .progress {
+  background: var(--bg-tertiary);
+}
+
+.dark-mode .toggle-slider {
+  background: var(--bg-tertiary);
+}
+
+.dark-mode .skeleton {
+  background: var(--bg-tertiary);
+}
+
+.dark-mode .skeleton::after {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--quantum-matter) 50%,
+    var(--bg-tertiary) 75%
+  );
+}
+
+.dark-mode .chip {
+  background: var(--bg-tertiary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .chip:hover {
+  border-color: var(--quantum-blue);
+  color: var(--quantum-blue);
+}
+
+.dark-mode .chip-close {
+  background: var(--bg-tertiary);
+}
+
+.dark-mode .chip-close:hover {
+  background: var(--quantum-pink);
+}
+
+.dark-mode .divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-mode .quantum-divider-with-text::before,
+.dark-mode .quantum-divider-with-text::after {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Mode Scrollbar */
+.dark-mode ::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+  background: var(--gradient-quantum);
+  border: 3px solid var(--bg-secondary);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-quantum);
+  filter: brightness(1.2);
+}
+
+/* Dark Mode Selection */
+.dark-mode ::selection {
+  background: rgba(0, 243, 255, 0.3);
+  color: var(--text-primary);
+}
+
+/* Dark Mode Focus States */
+.dark-mode :focus-visible {
+  outline: 2px solid var(--quantum-blue);
+  outline-offset: 3px;
+}
+
+/* Dark Mode Print Styles */
+@media print {
+  .dark-mode body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .dark-mode .card,
+  .dark-mode .modal,
+  .dark-mode .table {
+    border: 1px solid #ddd !important;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .dark-mode .quantum-gradient,
+  .dark-mode .quantum-text-gradient {
+    background: none !important;
+    color: black !important;
+  }
+}
+
+/* Dark Mode Transition */
+.dark-mode-transition * {
+  transition: background-color 0.3s ease,
+              border-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* Dark Mode Toggle Switch */
+.dark-mode-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  cursor: pointer;
+}
+
+.dark-mode-toggle-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.dark-mode-toggle-slider {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  transition: var(--transition-quantum);
+}
+
+.dark-mode-toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  transition: var(--transition-quantum);
+}
+
+.dark-mode-toggle-input:checked + .dark-mode-toggle-slider {
+  background: var(--quantum-blue);
+}
+
+.dark-mode-toggle-input:checked + .dark-mode-toggle-slider::before {
+  transform: translateX(24px);
+}
+
+.dark-mode-toggle-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+/* Dark Mode Icon */
+.dark-mode-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  transition: var(--transition-quantum);
+}
+
+.dark-mode-toggle:hover .dark-mode-icon {
+  color: var(--text-primary);
+}
+
+/* Dark Mode Auto Detection */
+@media (prefers-color-scheme: dark) {
+  .auto-dark-mode {
+    /* Styles applied automatically when system prefers dark mode */
+  }
+}
+
+/* Dark Mode Classes for Manual Control */
+.theme-dark {
+  /* Manually applied dark theme class */
+}
+
+.theme-light {
+  /* Manually applied light theme class */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f7;
+  --bg-tertiary: #e8e8ed;
+  --text-primary: #1a1a2e;
+  --text-secondary: #4a4a6e;
+  --text-tertiary: #7a7a9e;
+  --border-primary: rgba(26, 26, 46, 0.1);
+  --border-secondary: rgba(26, 26, 46, 0.2);
+}
+
+/* Dark Mode Utility Classes */
+.dark-mode-hidden {
+  display: none !important;
+}
+
+.dark-mode-visible {
+  display: block !important;
+}
+
+.light-mode-hidden {
+  display: none !important;
+}
+
+.light-mode-visible {
+  display: block !important;
+}

@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "language": "ትግርኛ",
+    "region": "ኤርትራ/ኢትዮጵያ",
+    "encoding": "UTF-8",
+    "rtl": false
+  },
+  "quantum": {
+    "superposition": "ሓደ ክፍሊ ኣብ ዝተፈላለየ ኩነታት እዩ ዘሎ",
+    "entanglement": "ኩነታት ብክዊንተም ዝተተሓሓዙ",
+    "state": "ኣሃዱ ክዊንተም",
+    "circuit": "ክዊንተም ሰርኪዩት",
+    "measurement": "ምዕቃን ክዊንተም",
+    "quantumSearch": "ብክዊንተም ምድላይ",
+    "parallelWorlds": "ትውልድ ትዕዝብታት"
+  },
+  "ai": {
+    "eva": "ኤቫ ኤ.ኣይ.",
+    "assistant": "ሓጋዚ ሰራዊት",
+    "personalized": "ብሕታዊ ዝተሰልየ",
+    "emotion": "ስምዒት",
+    "memory": "ትዝታ",
+    "wisdom": "ጥበብ",
+    "consciousness": "ሕልና"
+  },
+  "hotel": {
+    "booking": "ምዝገባ መዕርፎ",
+    "checkIn": "መእተዊ",
+    "checkOut": "ወጻኢ",
+    "room": "ክፍሊ",
+    "suite": "ሱይት",
+    "villa": "ቪላ",
+    "penthouse": "ፔንትሃውስ",
+    "quantumSuite": "ክዊንተም ሱይት",
+    "entangledRoom": "ብክዊንተም ዝተሓሓዘ ክፍሊ"
+  },
+  "nft": {
+    "experience": "ናይ ኤ.ኣይ ተመኽኖ",
+    "mint": "ምስራሕ NFT",
+    "collectible": "ክትከልክሎ",
+    "provenance": "ምንጪ",
+    "blockchain": "ብሎክ ሰንሰለት",
+    "quantumProof": "ክዊንተም መረጋገጺ"
+  },
+  "spatial": {
+    "ar": "ተጨምሪ ህልውናታት",
+    "vr": "ተርጓሚ ህልውናታት",
+    "hologram": "ሆሎግራም",
+    "teleport": "ርሒቕ ምንቅስቓስ",
+    "dimension": "ስፍሓት"
+  },
+  "auth": {
+    "login": "እቶ",
+    "signup": "ተመዝገብ",
+    "quantumAuth": "ክዊንተም ምርግጋጽ",
+    "biometric": "ስንክልና ሰብ",
+    "retina": "ምዕራፍ ዓይኒ"
+  },
+  "common": {
+    "search": "ድለይ",
+    "filter": "ፍልጠ",
+    "sort": "ሰርዝ",
+    "bookNow": "ሕጂ ደኣ ዝገበር",
+    "cancel": "ኣትርፍ",
+    "confirm": "ኣረጋግጽ",
+    "loading": "ይጽዕን ኣሎ...",
+    "error": "ጌጋ ኣጋጢሙ",
+    "success": "ብትኽክል ተፈጺሙ"
+  },
+  "time": {
+    "quantumTime": "ክዊንተም ግዜ",
+    "superpositionTime": "ኣብ ዝተፈላለየ ግዜ ዘሎ",
+    "temporal": "ግዜያዊ"
+  },
+  "currency": {
+    "nakfa": "ናቕፋ",
+    "birr": "ብር",
+    "quantumToken": "ክዊንተም ቶከን",
+    "nftCredit": "NFT ክረዲት"
+  }
+}

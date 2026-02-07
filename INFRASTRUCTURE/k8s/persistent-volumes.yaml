@@ -1,0 +1,138 @@
+# 16. persistent-volumes.yaml - Storage for quantum states and data
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: quantum-state-pv
+  namespace: quantum-hotel
+  labels:
+    type: quantum-storage
+    storage-class: quantum-fast
+spec:
+  capacity:
+    storage: 1Ti
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: quantum-storage-class
+  csi:
+    driver: ebs.csi.aws.com
+    volumeHandle: vol-0abcdef1234567890
+    fsType: ext4
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: topology.kubernetes.io/zone
+          operator: In
+          values:
+          - us-east-1a
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: quantum-state-pvc
+  namespace: quantum-hotel
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: quantum-storage-class
+  resources:
+    requests:
+      storage: 500Gi
+  selector:
+    matchLabels:
+      type: quantum-storage
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ai-models-pv
+  namespace: quantum-hotel
+  labels:
+    type: ai-model-storage
+spec:
+  capacity:
+    storage: 2Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ai-model-class
+  csi:
+    driver: efs.csi.aws.com
+    volumeHandle: fs-0123456789abcdef0
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-models-pvc
+  namespace: quantum-hotel
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ai-model-class
+  resources:
+    requests:
+      storage: 500Gi
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: blockchain-data-pv
+  namespace: quantum-hotel
+  labels:
+    type: blockchain-storage
+spec:
+  capacity:
+    storage: 5Ti
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: blockchain-class
+  csi:
+    driver: ebs.csi.aws.com
+    volumeHandle: vol-1abcdef1234567890
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: blockchain-data-pvc
+  namespace: quantum-hotel
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: blockchain-class
+  resources:
+    requests:
+      storage: 1Ti
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ar-vr-assets-pv
+  namespace: quantum-hotel
+  labels:
+    type: ar-vr-storage
+spec:
+  capacity:
+    storage: 500Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ar-vr-class
+  csi:
+    driver: efs.csi.aws.com
+    volumeHandle: fs-1234567890abcdef0
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ar-vr-assets-pvc
+  namespace: quantum-hotel
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ar-vr-class
+  resources:
+    requests:
+      storage: 100Gi

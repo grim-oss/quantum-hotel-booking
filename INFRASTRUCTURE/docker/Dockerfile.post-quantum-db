@@ -1,0 +1,41 @@
+# Dockerfile.post-quantum-db
+# ==========================
+FROM postgres:15-alpine
+
+# Install post-quantum cryptography extensions
+RUN apk add --no-cache \
+    git \
+    build-base \
+    clang \
+    llvm \
+    openssl-dev \
+    postgresql-dev \
+    && git clone https://github.com/post-quantum/postgresql-pqcrypto.git /tmp/pqcrypto \
+    && cd /tmp/pqcrypto \
+    && make \
+    && make install \
+    && apk del git build-base clang llvm
+
+# Copy initialization scripts
+COPY infrastructure/docker/db-init /docker-entrypoint-initdb.d/
+
+# Copy post-quantum configuration
+COPY infrastructure/docker/postgresql.conf /usr/local/share/postgresql/postgresql.conf
+
+# Create quantum database user
+RUN echo "CREATE USER quantum WITH PASSWORD '${POST_QUANTUM_DB_PASSWORD}';" > /docker-entrypoint-initdb.d/01-create-user.sql
+
+# Set environment variables
+ENV POSTGRES_USER=quantum
+ENV POSTGRES_PASSWORD=${POST_QUANTUM_DB_PASSWORD}
+ENV POSTGRES_DB=quantum_hotel
+
+# Expose port
+EXPOSE 5432
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD pg_isready -U quantum || exit 1
+
+# Start PostgreSQL with post-quantum extensions
+CMD ["postgres", "-c", "config_file=/usr/local/share/postgresql/postgresql.conf"]

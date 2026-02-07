@@ -1,0 +1,159 @@
+# 19. network-policies.yaml - Zero-trust networking
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: quantum-core-isolation
+  namespace: quantum-hotel
+spec:
+  podSelector:
+    matchLabels:
+      thread: quantum-core
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: ai
+    ports:
+    - port: 8080
+      protocol: TCP
+    - port: 7777  # Entanglement port
+      protocol: TCP
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: blockchain
+    ports:
+    - port: 8080
+      protocol: TCP
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: spatial-iot
+    ports:
+    - port: 8080
+      protocol: TCP
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          thread: ai
+    ports:
+    - port: 8081
+      protocol: TCP
+  - to:
+    - podSelector:
+        matchLabels:
+          thread: blockchain
+    ports:
+    - port: 8545
+      protocol: TCP
+  - to:
+    - podSelector:
+        matchLabels:
+          thread: spatial-iot
+    ports:
+    - port: 8084
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ai-thread-isolation
+  namespace: quantum-hotel
+spec:
+  podSelector:
+    matchLabels:
+      thread: ai
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: quantum-core
+    ports:
+    - port: 8081
+      protocol: TCP
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: apps
+    ports:
+    - port: 8081
+      protocol: TCP
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          thread: quantum-core
+    ports:
+    - port: 8080
+      protocol: TCP
+  - to:
+    - podSelector:
+        matchLabels:
+          thread: blockchain
+    ports:
+    - port: 8545
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: blockchain-thread-isolation
+  namespace: quantum-hotel
+spec:
+  podSelector:
+    matchLabels:
+      thread: blockchain
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: quantum-core
+    ports:
+    - port: 8545
+      protocol: TCP
+  - from:
+    - podSelector:
+        matchLabels:
+          thread: ai
+    ports:
+    - port: 8545
+      protocol: TCP
+  egress:
+  - to: []  # No egress by default, blockchain nodes need specific external access
+  - to:
+    - ipBlock:
+        cidr: 10.0.0.0/8
+    ports:
+    - port: 443
+      protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: apps-thread-external
+  namespace: quantum-hotel
+spec:
+  podSelector:
+    matchLabels:
+      thread: apps
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - ipBlock:
+        cidr: 0.0.0.0/0
+    ports:
+    - port: 80
+      protocol: TCP
+    - port: 443
+      protocol: TCP

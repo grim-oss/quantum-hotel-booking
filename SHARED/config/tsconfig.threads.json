@@ -1,0 +1,809 @@
+
+
+import { createTheme, Theme } from '@mui/material/styles';
+import { alpha } from '@mui/material';
+
+
+export const quantumColors = {
+  
+  quantumBlue: {
+    50: '#e3f2fd',
+    100: '#bbdefb',
+    200: '#90caf9',
+    300: '#64b5f6',
+    400: '#42a5f5',
+    500: '#2196f3',
+    600: '#1e88e5',
+    700: '#1976d2',
+    800: '#1565c0',
+    900: '#0d47a1',
+  },
+  
+  quantumPurple: {
+    50: '#f3e5f5',
+    100: '#e1bee7',
+    200: '#ce93d8',
+    300: '#ba68c8',
+    400: '#ab47bc',
+    500: '#9c27b0',
+    600: '#8e24aa',
+    700: '#7b1fa2',
+    800: '#6a1b9a',
+    900: '#4a148c',
+  },
+  
+  quantumTeal: {
+    50: '#e0f2f1',
+    100: '#b2dfdb',
+    200: '#80cbc4',
+    300: '#4db6ac',
+    400: '#26a69a',
+    500: '#009688',
+    600: '#00897b',
+    700: '#00796b',
+    800: '#00695c',
+    900: '#004d40',
+  },
+  
+  
+  superposition: '#9c27b0',
+  entanglement: '#2196f3',
+  measurement: '#ff9800',
+  coherence: '#4caf50',
+  decoherence: '#f44336',
+  
+  
+  quantumDark: {
+    background: '#0a0a1a',
+    surface: '#121230',
+    primary: '#6366f1',
+    secondary: '#8b5cf6',
+    accent: '#ec4899',
+  },
+  
+  
+  locale: {
+    en: '#3b82f6',
+    or: '#10b981', 
+    so: '#8b5cf6', 
+    tr: '#ef4444', 
+    am: '#f59e0b',
+  },
+};
+
+
+export const quantumTypography = {
+  fontFamily: [
+    'Inter',
+    '-apple-system',
+    'BlinkMacSystemFont',
+    '"Segoe UI"',
+    'Roboto',
+    '"Helvetica Neue"',
+    'Arial',
+    'sans-serif',
+    '"Apple Color Emoji"',
+    '"Segoe UI Emoji"',
+    '"Segoe UI Symbol"',
+  ].join(','),
+  
+ 
+  h1: {
+    fontSize: '3.5rem',
+    fontWeight: 800,
+    lineHeight: 1.2,
+    letterSpacing: '-0.02em',
+    background: `linear-gradient(135deg, ${quantumColors.quantumBlue[500]}, ${quantumColors.quantumPurple[500]})`,
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+  },
+  h2: {
+    fontSize: '2.5rem',
+    fontWeight: 700,
+    lineHeight: 1.3,
+    letterSpacing: '-0.01em',
+  },
+  h3: {
+    fontSize: '2rem',
+    fontWeight: 600,
+    lineHeight: 1.4,
+  },
+  h4: {
+    fontSize: '1.5rem',
+    fontWeight: 600,
+    lineHeight: 1.4,
+  },
+  h5: {
+    fontSize: '1.25rem',
+    fontWeight: 500,
+    lineHeight: 1.5,
+  },
+  h6: {
+    fontSize: '1rem',
+    fontWeight: 500,
+    lineHeight: 1.6,
+  },
+  subtitle1: {
+    fontSize: '1rem',
+    fontWeight: 400,
+    lineHeight: 1.75,
+  },
+  subtitle2: {
+    fontSize: '0.875rem',
+    fontWeight: 500,
+    lineHeight: 1.57,
+  },
+  body1: {
+    fontSize: '1rem',
+    fontWeight: 400,
+    lineHeight: 1.5,
+  },
+  body2: {
+    fontSize: '0.875rem',
+    fontWeight: 400,
+    lineHeight: 1.43,
+  },
+  button: {
+    fontSize: '0.875rem',
+    fontWeight: 600,
+    lineHeight: 1.75,
+    textTransform: 'none' as const,
+  },
+  caption: {
+    fontSize: '0.75rem',
+    fontWeight: 400,
+    lineHeight: 1.66,
+  },
+  overline: {
+    fontSize: '0.75rem',
+    fontWeight: 600,
+    lineHeight: 2.66,
+    textTransform: 'uppercase' as const,
+  },
+  
+ 
+  quantum: {
+    code: {
+      fontFamily: '"Fira Code", "Roboto Mono", monospace',
+      fontSize: '0.875rem',
+      fontWeight: 400,
+    },
+    display: {
+      large: {
+        fontSize: '4.5rem',
+        fontWeight: 800,
+        lineHeight: 1.1,
+      },
+      medium: {
+        fontSize: '3.5rem',
+        fontWeight: 700,
+        lineHeight: 1.2,
+      },
+      small: {
+        fontSize: '2.5rem',
+        fontWeight: 600,
+        lineHeight: 1.3,
+      },
+    },
+  },
+};
+
+
+export const quantumShadows = {
+ 
+  0: 'none',
+  1: '0px 2px 4px rgba(0, 0, 0, 0.05)',
+  2: '0px 4px 8px rgba(0, 0, 0, 0.08)',
+  3: '0px 6px 12px rgba(0, 0, 0, 0.1)',
+  4: '0px 8px 16px rgba(0, 0, 0, 0.12)',
+  5: '0px 12px 24px rgba(0, 0, 0, 0.15)',
+  6: '0px 16px 32px rgba(0, 0, 0, 0.18)',
+  7: '0px 20px 40px rgba(0, 0, 0, 0.2)',
+  8: '0px 24px 48px rgba(0, 0, 0, 0.22)',
+  
+  
+  quantum: {
+    glow: `0 0 20px ${alpha(quantumColors.quantumBlue[500], 0.3)}`,
+    entanglement: `0 0 30px ${alpha(quantumColors.entanglement, 0.4)}`,
+    superposition: `0 0 40px ${alpha(quantumColors.superposition, 0.5)}`,
+    measurement: `0 0 25px ${alpha(quantumColors.measurement, 0.6)}`,
+  },
+  
+ 
+  thread: {
+    quantum: `0 0 25px ${alpha(quantumColors.quantumBlue[500], 0.4)}`,
+    ai: `0 0 25px ${alpha(quantumColors.quantumTeal[500], 0.4)}`,
+    blockchain: `0 0 25px ${alpha(quantumColors.quantumPurple[500], 0.4)}`,
+    spatial: `0 0 25px ${alpha('#00bcd4', 0.4)}`,
+  },
+};
+
+
+export const quantumTransitions = {
+  duration: {
+    shortest: 150,
+    shorter: 200,
+    short: 250,
+    standard: 300,
+    complex: 375,
+    enteringScreen: 225,
+    leavingScreen: 195,
+    
+    
+    quantum: {
+      entanglement: 100,
+      measurement: 50, 
+      coherence: 1000, 
+      teleportation: 0, 
+    },
+  },
+  easing: {
+    easeInOut: 'cubic-bezier(0.4, 0, 0.2, 1)',
+    easeOut: 'cubic-bezier(0.0, 0, 0.2, 1)',
+    easeIn: 'cubic-bezier(0.4, 0, 1, 1)',
+    sharp: 'cubic-bezier(0.4, 0, 0.6, 1)',
+    
+    
+    quantum: {
+      superposition: 'cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+      entanglement: 'cubic-bezier(0.86, 0, 0.07, 1)',
+      measurement: 'cubic-bezier(0.77, 0, 0.175, 1)',
+    },
+  },
+};
+
+
+export const quantumBreakpoints = {
+  values: {
+    xs: 0,
+    sm: 600,
+    md: 900,
+    lg: 1200,
+    xl: 1536,
+    
+    
+    quantum: {
+      mobile: 480,
+      tablet: 768,
+      desktop: 1024,
+      wide: 1440,
+      ultra: 1920,
+    },
+
+    thread: {
+      quantum: 1600,
+      ai: 1400,
+      blockchain: 1200,
+      spatial: 1800,
+    },
+  },
+};
+
+
+export const quantumSpacing = (factor: number) => `${8 * factor}px`;
+
+
+export const quantumLightTheme: Theme = createTheme({
+  palette: {
+    mode: 'light',
+    primary: {
+      main: quantumColors.quantumBlue[700],
+      light: quantumColors.quantumBlue[400],
+      dark: quantumColors.quantumBlue[900],
+      contrastText: '#ffffff',
+    },
+    secondary: {
+      main: quantumColors.quantumPurple[500],
+      light: quantumColors.quantumPurple[300],
+      dark: quantumColors.quantumPurple[800],
+      contrastText: '#ffffff',
+    },
+    error: {
+      main: '#f44336',
+      light: '#e57373',
+      dark: '#d32f2f',
+      contrastText: '#ffffff',
+    },
+    warning: {
+      main: '#ff9800',
+      light: '#ffb74d',
+      dark: '#f57c00',
+      contrastText: 'rgba(0, 0, 0, 0.87)',
+    },
+    info: {
+      main: quantumColors.quantumTeal[500],
+      light: quantumColors.quantumTeal[300],
+      dark: quantumColors.quantumTeal[800],
+      contrastText: '#ffffff',
+    },
+    success: {
+      main: '#4caf50',
+      light: '#81c784',
+      dark: '#388e3c',
+      contrastText: 'rgba(0, 0, 0, 0.87)',
+    },
+    background: {
+      default: '#f8fafc',
+      paper: '#ffffff',
+    },
+    text: {
+      primary: 'rgba(0, 0, 0, 0.87)',
+      secondary: 'rgba(0, 0, 0, 0.6)',
+      disabled: 'rgba(0, 0, 0, 0.38)',
+    },
+    
+    
+    quantum: {
+      superposition: quantumColors.superposition,
+      entanglement: quantumColors.entanglement,
+      measurement: quantumColors.measurement,
+      coherence: quantumColors.coherence,
+      decoherence: quantumColors.decoherence,
+    },
+    
+    
+    thread: {
+      quantum: quantumColors.quantumBlue[500],
+      ai: quantumColors.quantumTeal[500],
+      blockchain: quantumColors.quantumPurple[500],
+      spatial: '#00bcd4',
+      apps: '#ff4081',
+      orchestration: '#9c27b0',
+    },
+    
+    
+    locale: quantumColors.locale,
+  },
+  
+  typography: quantumTypography,
+  
+  shadows: quantumShadows as any,
+  
+  transitions: quantumTransitions,
+  
+  breakpoints: quantumBreakpoints,
+  
+  spacing: quantumSpacing,
+  
+  shape: {
+    borderRadius: 12,
+  },
+  
+
+  quantum: {
+    glowIntensity: 0.3,
+    entanglementStrength: 'medium',
+    coherenceTime: 1000,
+    
+   
+    threads: {
+      quantum: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumBlue[500]}, ${quantumColors.quantumPurple[500]})`,
+        glow: quantumShadows.quantum.glow,
+      },
+      ai: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumTeal[500]}, ${quantumColors.quantumBlue[500]})`,
+        glow: quantumShadows.quantum.entanglement,
+      },
+      blockchain: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumPurple[500]}, ${quantumColors.superposition})`,
+        glow: quantumShadows.quantum.superposition,
+      },
+      spatial: {
+        gradient: `linear-gradient(135deg, #00bcd4, ${quantumColors.quantumTeal[500]})`,
+        glow: quantumShadows.quantum.measurement,
+      },
+    },
+
+    animations: {
+      quantumEntanglement: {
+        duration: 1000,
+        easing: quantumTransitions.easing.quantum.entanglement,
+        keyframes: `
+          @keyframes quantum-entanglement {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+          }
+        `,
+      },
+      quantumMeasurement: {
+        duration: 500,
+        easing: quantumTransitions.easing.quantum.measurement,
+        keyframes: `
+          @keyframes quantum-measurement {
+            0% { transform: translateY(-20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+          }
+        `,
+      },
+      quantumSuperposition: {
+        duration: 1500,
+        easing: quantumTransitions.easing.quantum.superposition,
+        keyframes: `
+          @keyframes quantum-superposition {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+          }
+        `,
+      },
+    },
+  },
+  
+
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          borderRadius: '12px',
+          fontWeight: 600,
+          textTransform: 'none' as const,
+          transition: `all ${quantumTransitions.duration.standard}ms ${quantumTransitions.easing.easeInOut}`,
+        },
+        containedPrimary: {
+          background: `linear-gradient(135deg, ${quantumColors.quantumBlue[600]}, ${quantumColors.quantumPurple[600]})`,
+          boxShadow: quantumShadows.quantum.glow,
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: quantumShadows.quantum.entanglement,
+          },
+        },
+        containedSecondary: {
+          background: `linear-gradient(135deg, ${quantumColors.quantumPurple[600]}, ${quantumColors.superposition})`,
+          '&:hover': {
+            transform: 'translateY(-2px)',
+            boxShadow: quantumShadows.quantum.superposition,
+          },
+        },
+      },
+    },
+    
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderRadius: '16px',
+          boxShadow: quantumShadows[2],
+          transition: `all ${quantumTransitions.duration.standard}ms ${quantumTransitions.easing.easeInOut}`,
+          '&:hover': {
+            transform: 'translateY(-4px)',
+            boxShadow: quantumShadows[4],
+          },
+        },
+      },
+    },
+    
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          background: 'rgba(255, 255, 255, 0.95)',
+          backdropFilter: 'blur(10px)',
+          boxShadow: quantumShadows[1],
+        },
+      },
+    },
+    
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          '& .MuiOutlinedInput-root': {
+            borderRadius: '12px',
+            '&.Mui-focused': {
+              boxShadow: quantumShadows.quantum.glow,
+            },
+          },
+        },
+      },
+    },
+    
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          borderRadius: '8px',
+          fontWeight: 500,
+        },
+        colorPrimary: {
+          background: `linear-gradient(135deg, ${quantumColors.quantumBlue[100]}, ${quantumColors.quantumPurple[100]})`,
+          color: quantumColors.quantumBlue[800],
+        },
+        colorSecondary: {
+          background: `linear-gradient(135deg, ${quantumColors.quantumPurple[100]}, ${alpha(quantumColors.superposition, 0.2)})`,
+          color: quantumColors.quantumPurple[800],
+        },
+      },
+    },
+    
+    MuiLinearProgress: {
+      styleOverrides: {
+        root: {
+          borderRadius: '4px',
+          height: '8px',
+        },
+        bar: {
+          borderRadius: '4px',
+          background: `linear-gradient(90deg, ${quantumColors.quantumBlue[500]}, ${quantumColors.quantumPurple[500]})`,
+        },
+      },
+    },
+  },
+});
+
+
+export const quantumDarkTheme: Theme = createTheme({
+  ...quantumLightTheme,
+  palette: {
+    ...quantumLightTheme.palette,
+    mode: 'dark',
+    primary: {
+      main: quantumColors.quantumDark.primary,
+      light: alpha(quantumColors.quantumDark.primary, 0.8),
+      dark: alpha(quantumColors.quantumDark.primary, 1.2),
+      contrastText: '#ffffff',
+    },
+    secondary: {
+      main: quantumColors.quantumDark.secondary,
+      light: alpha(quantumColors.quantumDark.secondary, 0.8),
+      dark: alpha(quantumColors.quantumDark.secondary, 1.2),
+      contrastText: '#ffffff',
+    },
+    background: {
+      default: quantumColors.quantumDark.background,
+      paper: quantumColors.quantumDark.surface,
+    },
+    text: {
+      primary: '#ffffff',
+      secondary: 'rgba(255, 255, 255, 0.7)',
+      disabled: 'rgba(255, 255, 255, 0.5)',
+    },
+  },
+  
+  components: {
+    ...quantumLightTheme.components,
+    MuiAppBar: {
+      styleOverrides: {
+        root: {
+          background: 'rgba(10, 10, 26, 0.95)',
+          backdropFilter: 'blur(10px)',
+          boxShadow: `0 4px 20px ${alpha('#000', 0.3)}`,
+        },
+      },
+    },
+    
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          background: quantumColors.quantumDark.surface,
+          '&:hover': {
+            background: alpha(quantumColors.quantumDark.surface, 0.9),
+          },
+        },
+      },
+    },
+  },
+});
+
+
+export class QuantumThemeManager {
+  private static instance: QuantumThemeManager;
+  private currentTheme: Theme;
+  private observers: Set<(theme: Theme) => void>;
+  
+  private constructor() {
+    this.currentTheme = this.detectSystemTheme();
+    this.observers = new Set();
+    this.setupThemeListener();
+  }
+  
+  static getInstance(): QuantumThemeManager {
+    if (!QuantumThemeManager.instance) {
+      QuantumThemeManager.instance = new QuantumThemeManager();
+    }
+    return QuantumThemeManager.instance;
+  }
+  
+  private detectSystemTheme(): Theme {
+    if (typeof window !== 'undefined') {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return prefersDark ? quantumDarkTheme : quantumLightTheme;
+    }
+    return quantumLightTheme;
+  }
+  
+  private setupThemeListener(): void {
+    if (typeof window !== 'undefined') {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+        this.setTheme(e.matches ? 'dark' : 'light');
+      });
+    }
+  }
+  
+  getTheme(): Theme {
+    return this.currentTheme;
+  }
+  
+  setTheme(mode: 'light' | 'dark' | 'auto'): void {
+    if (mode === 'auto') {
+      this.currentTheme = this.detectSystemTheme();
+    } else {
+      this.currentTheme = mode === 'dark' ? quantumDarkTheme : quantumLightTheme;
+    }
+    this.notifyObservers();
+  }
+  
+  toggleTheme(): void {
+    const isDark = this.currentTheme.palette.mode === 'dark';
+    this.setTheme(isDark ? 'light' : 'dark');
+  }
+  
+  subscribe(callback: (theme: Theme) => void): () => void {
+    this.observers.add(callback);
+    return () => this.observers.delete(callback);
+  }
+  
+  private notifyObservers(): void {
+    for (const observer of this.observers) {
+      observer(this.currentTheme);
+    }
+  }
+  
+
+  getThreadTheme(threadId: string): any {
+    const threadThemes = {
+      quantum: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumBlue[600]}, ${quantumColors.quantumPurple[600]})`,
+        color: quantumColors.quantumBlue[500],
+        icon: '⚛️',
+      },
+      ai: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumTeal[600]}, ${quantumColors.quantumBlue[600]})`,
+        color: quantumColors.quantumTeal[500],
+        icon: '🤖',
+      },
+      blockchain: {
+        gradient: `linear-gradient(135deg, ${quantumColors.quantumPurple[600]}, ${quantumColors.superposition})`,
+        color: quantumColors.quantumPurple[500],
+        icon: '⛓️',
+      },
+      spatial: {
+        gradient: `linear-gradient(135deg, #00bcd4, ${quantumColors.quantumTeal[600]})`,
+        color: '#00bcd4',
+        icon: '🌐',
+      },
+      apps: {
+        gradient: `linear-gradient(135deg, #ff4081, ${quantumColors.quantumPurple[600]})`,
+        color: '#ff4081',
+        icon: '📱',
+      },
+      orchestration: {
+        gradient: `linear-gradient(135deg, ${quantumColors.superposition}, ${quantumColors.quantumPurple[600]})`,
+        color: quantumColors.superposition,
+        icon: '🎛️',
+      },
+    };
+    
+    return threadThemes[threadId] || threadThemes.quantum;
+  }
+  
+  
+  getLocaleTheme(locale: string): any {
+    const localeThemes = {
+      en: {
+        color: quantumColors.locale.en,
+        direction: 'ltr',
+        fontFamily: "'Inter', sans-serif",
+      },
+      or: {
+        color: quantumColors.locale.or,
+        direction: 'ltr',
+        fontFamily: "'Noto Sans Ethiopic', sans-serif",
+      },
+      so: {
+        color: quantumColors.locale.so,
+        direction: 'ltr',
+        fontFamily: "'Noto Sans Somali', sans-serif",
+      },
+      tr: {
+        color: quantumColors.locale.tr,
+        direction: 'ltr',
+        fontFamily: "'Inter', sans-serif",
+      },
+      am: {
+        color: quantumColors.locale.am,
+        direction: 'ltr',
+        fontFamily: "'Noto Sans Ethiopic', sans-serif",
+      },
+    };
+    
+    return localeThemes[locale] || localeThemes.en;
+  }
+}
+
+
+export default QuantumThemeManager.getInstance();
+
+
+export function generateQuantumCSSVariables(theme: Theme): Record<string, string> {
+  return {
+    '--quantum-primary': theme.palette.primary.main,
+    '--quantum-secondary': theme.palette.secondary.main,
+    '--quantum-background': theme.palette.background.default,
+    '--quantum-surface': theme.palette.background.paper,
+    '--quantum-text-primary': theme.palette.text.primary,
+    '--quantum-text-secondary': theme.palette.text.secondary,
+    '--quantum-border-radius': `${theme.shape.borderRadius}px`,
+    '--quantum-spacing-unit': '8px',
+    
+
+    '--quantum-thread-color': (theme.palette as any).thread?.quantum || '#2196f3',
+    '--ai-thread-color': (theme.palette as any).thread?.ai || '#009688',
+    '--blockchain-thread-color': (theme.palette as any).thread?.blockchain || '#9c27b0',
+    '--spatial-thread-color': (theme.palette as any).thread?.spatial || '#00bcd4',
+    
+    '--quantum-superposition': (theme.palette as any).quantum?.superposition || '#9c27b0',
+    '--quantum-entanglement': (theme.palette as any).quantum?.entanglement || '#2196f3',
+    '--quantum-measurement': (theme.palette as any).quantum?.measurement || '#ff9800',
+    
+
+    '--locale-en': quantumColors.locale.en,
+    '--locale-or': quantumColors.locale.or,
+    '--locale-so': quantumColors.locale.so,
+    '--locale-tr': quantumColors.locale.tr,
+    '--locale-am': quantumColors.locale.am,
+  };
+}
+
+
+export const quantumAnimations = {
+  entanglement: `
+    animation: quantum-entanglement ${quantumTransitions.duration.quantum.entanglement}ms ${quantumTransitions.easing.quantum.entanglement};
+  `,
+  measurement: `
+    animation: quantum-measurement ${quantumTransitions.duration.quantum.measurement}ms ${quantumTransitions.easing.quantum.measurement};
+  `,
+  superposition: `
+    animation: quantum-superposition ${quantumTransitions.duration.quantum.coherence}ms ${quantumTransitions.easing.quantum.superposition} infinite;
+  `,
+  teleportation: `
+    animation: quantum-teleportation ${quantumTransitions.duration.quantum.teleportation}ms ease-out;
+  `,
+};
+
+
+export const quantumUtils = {
+  
+  threadBorder: (threadId: string) => `
+    border-left: 4px solid var(--${threadId}-thread-color);
+    border-radius: 0 8px 8px 0;
+  `,
+  
+  threadGradient: (threadId: string) => `
+    background: linear-gradient(135deg, 
+      var(--${threadId}-thread-color), 
+      color-mix(in srgb, var(--${threadId}-thread-color) 70%, transparent)
+    );
+  `,
+  
+  
+  quantumGlow: (intensity: number = 1) => `
+    box-shadow: 0 0 ${20 * intensity}px color-mix(in srgb, var(--quantum-entanglement) ${intensity * 30}%, transparent);
+  `,
+  
+ 
+  quantumResponsive: (breakpoint: string) => `
+    @media (min-width: ${quantumBreakpoints.values.quantum[breakpoint]}px) {
+    
+    }
+  `,
+};
+
+
+export {
+  quantumColors,
+  quantumTypography,
+  quantumShadows,
+  quantumTransitions,
+  quantumBreakpoints,
+  quantumSpacing,
+  quantumLightTheme,
+  quantumDarkTheme,
+  QuantumThemeManager,
+};

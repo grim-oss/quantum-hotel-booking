@@ -1,0 +1,73 @@
+# Dockerfile.spatial-iot
+# ======================
+FROM node:20-alpine as builder
+
+# Install spatial computing dependencies
+RUN apk add --no-cache \
+    python3 \
+    py3-pip \
+    build-base \
+    git \
+    curl \
+    openssl \
+    mesa-dev \
+    glfw-dev \
+    && pip3 install open3d \
+    && pip3 install trimesh
+
+WORKDIR /app
+
+# Copy dependencies
+COPY spatial-iot-thread/package*.json ./
+COPY spatial-iot-thread/tsconfig.json ./
+
+# Install dependencies
+RUN npm install -g pnpm
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY spatial-iot-thread .
+
+# Build spatial IoT
+RUN pnpm run build
+
+# Production stage
+FROM node:20-alpine
+
+# Install runtime dependencies for AR/VR
+RUN apk add --no-cache \
+    python3 \
+    curl \
+    bash \
+    mesa-dev \
+    glfw \
+    && npm install -g pm2
+
+WORKDIR /app
+
+# Copy built application
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json .
+
+# Install IoT device libraries
+RUN npm install serialport mqtt ws
+
+# Create spatial user
+RUN addgroup -g 1001 -S spatial && \
+    adduser -S spatial -u 1001
+
+USER spatial
+
+# Create data directories
+RUN mkdir -p /app/data/ar /app/data/vr /app/data/iot
+
+# Expose ports
+EXPOSE 7200 7201 7202
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:7200/health || exit 1
+
+# Start spatial IoT server
+CMD ["node", "dist/index.js"]

@@ -1,0 +1,33 @@
+{
+  "name": "evia-quantum-orchestration",
+  "version": "1.0.0",
+  "description": "EVIA Ultimate Hotel Booking Quantum Orchestration Platform",
+  "private": true,
+  "workspaces": [
+    "QUANTUM-CORE-THREAD",
+    "AI-THREAD",
+    "BLOCKCHAIN-THREAD",
+    "SPATIAL-IOT-THREAD",
+    "APPS-THREAD/customer-web",
+    "APPS-THREAD/admin-dashboard",
+    "THREAD-ORCHESTRATION"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "dev:quantum": "cd QUANTUM-CORE-THREAD && npm run dev",
+    "dev:ai": "cd AI-THREAD && npm run dev",
+    "dev:customer": "cd APPS-THREAD/customer-web && npm run dev",
+    "dev:admin": "cd APPS-THREAD/admin-dashboard && npm run dev"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.0.0"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,265 @@
+name: 🔒 Quantum Security Scanning
+
+on:
+  schedule:
+    - cron: '0 0 * * 0'  # Weekly
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  quantum-circuit-security:
+    name: ⚛️ Quantum Circuit Security
+    runs-on: quantum-ubuntu-latest
+    timeout-minutes: 20
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Quantum Circuit Security Scan
+      run: |
+        cd quantum-core-thread
+        pnpm scan:security \
+          --circuits all \
+          --entanglement-check \
+          --superposition-validation \
+          --noise-analysis
+    
+    - name: Quantum Key Distribution Test
+      run: |
+        cd core-modules/quantum/encryption
+        python -m qkd.test_security \
+          --eavesdrop-attempts 1000 \
+          --key-length 256 \
+          --protocol BB84
+    
+    - name: Generate Security Report
+      run: |
+        cd quantum-core-thread
+        pnpm generate:security-report \
+          --output security-quantum.json \
+          --format sarif
+
+  smart-contract-security:
+    name: ⛓️ Smart Contract Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    
+    steps:
+    - name: Setup Foundry
+      uses: foundry-rs/foundry-toolchain@v1
+    
+    - name: Run Slither Security Scan
+      run: |
+        cd core-modules/blockchain/smart-contracts
+        slither . \
+          --exclude-informational \
+          --exclude-low \
+          --filter-paths "test" \
+          --json slither-report.json
+    
+    - name: Run Mythril Analysis
+      run: |
+        myth analyze contracts/*.sol \
+          --solc-json remappings.json \
+          --max-depth 12 \
+          --execution-timeout 60
+    
+    - name: Quantum-Safe Contract Validation
+      run: |
+        cd core-modules/blockchain
+        pnpm validate:quantum-safe \
+          --post-quantum-algorithm dilithium3 \
+          --key-size 2048 \
+          --future-proof
+
+  ai-model-security:
+    name: 🧠 AI Model Security
+    runs-on: ai-ubuntu-latest
+    timeout-minutes: 30
+    
+    steps:
+    - name: Check for AI Model Poisoning
+      run: |
+        cd ai-thread
+        pnpm scan:model-security \
+          --adversarial-testing \
+          --data-poisoning-check \
+          --model-extraction-test
+    
+    - name: Privacy Compliance Check
+      run: |
+        cd core-modules/ai-agents
+        python -m security.privacy_check \
+          --gdpr-compliance \
+          --ccpa-compliance \
+          --data-anonymization
+    
+    - name: Quantum AI Security Validation
+      run: |
+        cd quantum-core-thread
+        pnpm validate:ai-security \
+          --quantum-backdoor-detection \
+          --entanglement-integrity \
+          --superposition-attack-resistance
+
+  dependency-security:
+    name: 📦 Dependency Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+    - name: Snyk Security Scan
+      uses: snyk/actions/node@master
+      env:
+        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      with:
+        args: --all-projects --severity-threshold=high
+    
+    - name: Audit NPM Packages
+      run: |
+        pnpm audit --prod --audit-level high
+        pnpm audit --dev --audit-level moderate
+    
+    - name: Check for Malicious Packages
+      run: |
+        npx @socketsecurity/cli scan . \
+          --json \
+          --output socket-report.json
+    
+    - name: Generate SBOM
+      uses: anchore/sbom-action@v0
+      with:
+        format: 'cyclonedx-json'
+        artifact-name: 'sbom-cyclonedx.json'
+
+  infrastructure-security:
+    name: 🏗️ Infrastructure Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    
+    steps:
+    - name: Terraform Security Scan
+      uses: aquasecurity/tfsec-action@v1.0.0
+      with:
+        soft_fail: true
+    
+    - name: Setup Docker Buildx
+      uses: docker/setup-buildx-action@v3
+
+    - name: Docker Security Scan
+      run: |
+        docker scout cves . --exit-code \
+          --only-fixed \
+          --format sarif \
+          --output docker-security.sarif
+    
+    - name: Kubernetes Security Scan
+      run: |
+        cd infrastructure-as-code
+        kube-score score k8s/ -o sarif > k8s-security.sarif
+    
+    - name: Quantum Infrastructure Validation
+      run: |
+        cd quantum-core-thread
+        pnpm validate:infrastructure \
+          --quantum-network-isolation \
+          --entanglement-firewall \
+          --superposition-firewall
+
+  code-security:
+    name: 💻 Code Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v3
+      with:
+        languages: typescript,javascript,python,solidity
+        queries: security-extended,security-and-quality
+
+    - name: Perform CodeQL Analysis
+      uses: github/codeql-action/analyze@v3
+    
+    - name: Semgrep Security Scan
+      uses: returntocorp/semgrep-action@v1
+      with:
+        config: p/security-audit
+    
+    - name: Secret Detection
+      uses: trufflesecurity/trufflehog@main
+      with:
+        path: .
+        extra_args: --json --only-verified
+    
+    - name: Quantum Code Pattern Analysis
+      run: |
+        cd quantum-core-thread
+        pnpm analyze:patterns \
+          --quantum-anti-patterns \
+          --entanglement-misuse \
+          --superposition-vulnerabilities
+
+  security-dashboard:
+    name: 📊 Security Dashboard Update
+    runs-on: ubuntu-latest
+    needs: [
+      quantum-circuit-security,
+      smart-contract-security,
+      ai-model-security,
+      dependency-security,
+      infrastructure-security,
+      code-security
+    ]
+    timeout-minutes: 10
+    
+    steps:
+    - name: Aggregate Security Reports
+      run: |
+        python scripts/aggregate_security_reports.py \
+          --inputs "**/*.sarif" "**/*security*.json" \
+          --output combined-security-report.json
+    
+    - name: Upload to Security Dashboard
+      run: |
+        curl -X POST https://security.evia-hotel.com/api/reports \
+          -H "Authorization: Bearer ${{ secrets.SECURITY_API_KEY }}" \
+          -H "Content-Type: application/json" \
+          -d @combined-security-report.json
+    
+    - name: Create Security Issue if Needed
+      if: failure()
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const { execSync } = require('child_process');
+          const report = JSON.parse(execSync('cat combined-security-report.json').toString());
+          
+          const criticalIssues = report.findings.filter(f => f.severity === 'CRITICAL');
+          
+          if (criticalIssues.length > 0) {
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🔴 Critical Security Issues Detected: ${criticalIssues.length} found`,
+              body: `## Critical Security Issues\n\n` +
+                    criticalIssues.map(issue => `- **${issue.title}** in ${issue.location}\n  ${issue.description}`).join('\n') +
+                    `\n\n*Report generated: ${new Date().toISOString()}*`,
+              labels: ['security', 'critical', 'needs-review'],
+              assignees: ['security-team']
+            });
+          }
+    
+    - name: Notify Security Team
+      if: always()
+      uses: 8398a7/action-slack@v3
+      with:
+        channel: '#security-alerts'
+        status: ${{ job.status }}
+        fields: job,message,commit,eventName
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SECURITY_SLACK_WEBHOOK }}

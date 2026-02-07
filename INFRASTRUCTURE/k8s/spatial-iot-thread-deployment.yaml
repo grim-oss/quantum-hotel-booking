@@ -1,0 +1,120 @@
+# 10. spatial-iot-thread-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spatial-iot-thread
+  namespace: quantum-hotel
+  labels:
+    thread: spatial-iot
+    component: physical-digital
+    ar-vr: "true"
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      thread: spatial-iot
+  template:
+    metadata:
+      labels:
+        thread: spatial-iot
+        ar-vr: "true"
+        iot: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9400"
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+      - name: spatial-processor
+        image: quantumregistry/spatial-processor:v3.1.0
+        ports:
+        - name: spatial-api
+          containerPort: 8084
+        - name: spatial-metrics
+          containerPort: 9400
+        - name: ar-vr-stream
+          containerPort: 9000
+          protocol: UDP
+        env:
+        - name: QUANTUM_CORE_URL
+          value: "http://quantum-core-service:8080"
+        - name: IOT_DEVICE_CERTS
+          valueFrom:
+            secretKeyRef:
+              name: quantum-keys
+              key: iot-device-certs
+        - name: ROOM_SUPERPOSITION_ENABLED
+          value: "true"
+        - name: MAX_CONCURRENT_ROOMS
+          value: "1000"
+        - name: AR_VR_STREAMS_PER_POD
+          value: "10"
+        securityContext:
+          privileged: true
+          capabilities:
+            add:
+            - NET_ADMIN
+            - SYS_RAWIO
+        resources:
+          requests:
+            memory: "8Gi"
+            cpu: "4"
+            nvidia.com/gpu: 2  # For AR/VR rendering
+          limits:
+            memory: "16Gi"
+            cpu: "8"
+            nvidia.com/gpu: 2
+        volumeMounts:
+        - name: iot-devices
+          mountPath: /dev/ttyUSB0
+        - name: ar-vr-assets
+          mountPath: /var/spatial/assets
+        - name: quantum-physics
+          mountPath: /var/spatial/physics
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - curl -f http://localhost:8084/spatial/health || exit 1
+          initialDelaySeconds: 40
+          periodSeconds: 20
+      - name: iot-device-manager
+        image: quantumregistry/iot-device-manager:v2.0.0
+        ports:
+        - name: iot-api
+          containerPort: 8085
+        env:
+        - name: SMARTLOCK_ENABLED
+          value: "true"
+        - name: CLIMATE_CONTROL_ENABLED
+          value: "true"
+        - name: MAX_IOT_DEVICES
+          value: "100"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1"
+          limits:
+            memory: "4Gi"
+            cpu: "2"
+        volumeMounts:
+        - name: iot-devices
+          mountPath: /dev/iot
+        securityContext:
+          capabilities:
+            add:
+            - CAP_SYS_RAWIO
+      volumes:
+      - name: iot-devices
+        hostPath:
+          path: /dev/iot
+          type: Directory
+      - name: ar-vr-assets
+        persistentVolumeClaim:
+          claimName: ar-vr-assets-pvc
+      - name: quantum-physics
+        emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi

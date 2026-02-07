@@ -1,0 +1,578 @@
+/* ==========================================================================
+   QUANTUM RESPONSIVE DESIGN - Responsive quantum design system
+   ========================================================================== */
+
+/* Responsive Breakpoints */
+@custom-media --mobile (max-width: 640px);
+@custom-media --tablet (max-width: 768px);
+@custom-media --laptop (max-width: 1024px);
+@custom-media --desktop (max-width: 1280px);
+@custom-media --wide (max-width: 1536px);
+
+/* Mobile First Container */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+    padding: 0 var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+    padding: 0 var(--space-13);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+    padding: 0 var(--space-13);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+    padding: 0 var(--space-13);
+  }
+}
+
+@media (min-width: 1536px) {
+  .container {
+    max-width: 1536px;
+    padding: 0 var(--space-13);
+  }
+}
+
+/* Responsive Grid System */
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-cols-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-cols-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.grid-cols-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.grid-cols-9 {
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.grid-cols-10 {
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+}
+
+.grid-cols-11 {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+}
+
+.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+/* Responsive Typography */
+.text-responsive {
+  font-size: clamp(1rem, 2vw, 2rem);
+}
+
+.heading-responsive {
+  font-size: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+  .navbar {
+    height: 64px;
+    padding: 0 var(--space-5);
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--nav-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--nav-border);
+    padding: var(--space-5);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-quantum);
+    z-index: var(--z-header);
+  }
+
+  .nav-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-menu-items {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .mobile-only {
+    display: none;
+  }
+}
+
+/* Responsive Dashboard */
+@media (max-width: 1024px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    z-index: var(--z-modal);
+    transition: var(--transition-quantum);
+  }
+
+  .dashboard-sidebar.active {
+    left: 0;
+  }
+
+  .sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: calc(var(--z-modal) - 1);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-quantum);
+  }
+
+  .sidebar-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Responsive Hotel Cards */
+@media (max-width: 640px) {
+  .hotel-card {
+    max-width: 100%;
+  }
+
+  .hotel-card-footer {
+    flex-direction: column;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
+  .hotel-card-features {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .hotel-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+/* Responsive Booking Form */
+@media (max-width: 768px) {
+  .booking-form-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .booking-form-actions {
+    flex-direction: column;
+  }
+
+  .booking-form-actions .btn {
+    width: 100%;
+  }
+}
+
+/* Responsive Search */
+@media (max-width: 640px) {
+  .search-container {
+    padding: 0 var(--space-3);
+  }
+
+  .search-input {
+    padding: var(--space-5) var(--space-8);
+    padding-left: calc(var(--space-8) * 2);
+    font-size: var(--text-base);
+  }
+
+  .search-suggestions {
+    position: fixed;
+    top: var(--header-height);
+    left: var(--space-3);
+    right: var(--space-3);
+    max-height: 50vh;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* Responsive Tables */
+@media (max-width: 768px) {
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: 640px;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-3);
+    font-size: var(--text-sm);
+  }
+}
+
+/* Responsive Modals */
+@media (max-width: 768px) {
+  .modal {
+    max-width: 95%;
+    max-height: 95%;
+    margin: var(--space-5);
+  }
+
+  .modal-content {
+    padding: var(--space-8);
+  }
+}
+
+/* Responsive Quantum Loader */
+@media (max-width: 640px) {
+  .quantum-loader {
+    width: 60px;
+    height: 60px;
+  }
+
+  .quantum-loader-particle {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* Responsive Typography Scale */
+@media (max-width: 768px) {
+  h1 { font-size: var(--text-4xl); }
+  h2 { font-size: var(--text-3xl); }
+  h3 { font-size: var(--text-2xl); }
+  h4 { font-size: var(--text-xl); }
+  h5 { font-size: var(--text-lg); }
+  h6 { font-size: var(--text-base); }
+}
+
+/* Responsive Spacing */
+@media (max-width: 768px) {
+  .responsive-padding {
+    padding: var(--space-8);
+  }
+
+  .responsive-margin {
+    margin: var(--space-8);
+  }
+
+  .responsive-gap {
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 640px) {
+  .responsive-padding {
+    padding: var(--space-5);
+  }
+
+  .responsive-margin {
+    margin: var(--space-5);
+  }
+
+  .responsive-gap {
+    gap: var(--space-3);
+  }
+}
+
+/* Responsive Flex Directions */
+@media (max-width: 768px) {
+  .flex-row-mobile-column {
+    flex-direction: column;
+  }
+
+  .flex-column-mobile-row {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 640px) {
+  .flex-sm-row-mobile-column {
+    flex-direction: column;
+  }
+
+  .flex-sm-column-mobile-row {
+    flex-direction: row;
+  }
+}
+
+/* Responsive Grid Columns */
+@media (max-width: 1536px) {
+  .grid-wide-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1280px) {
+  .grid-desktop-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid-laptop-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-tablet-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-mobile-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* Responsive Quantum Effects */
+@media (max-width: 768px) {
+  .quantum-glow {
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2),
+                0 0 30px rgba(157, 0, 255, 0.1),
+                0 0 45px rgba(255, 0, 230, 0.05);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Responsive Animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-quantum-pulse,
+  .animate-quantum-entanglement,
+  .animate-quantum-superposition,
+  .animate-quantum-oscillation,
+  .animate-quantum-float,
+  .animate-quantum-wiggle,
+  .animate-quantum-bounce,
+  .animate-spin,
+  .animate-shimmer {
+    animation: none;
+  }
+}
+
+/* Responsive Dark Mode Media Query */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #1a1a2e;
+    --bg-tertiary: #2a2a4e;
+    --text-primary: rgba(255, 255, 255, 0.95);
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-tertiary: rgba(255, 255, 255, 0.5);
+    --border-primary: rgba(255, 255, 255, 0.1);
+    --border-secondary: rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Responsive Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }
+
+  .card,
+  .modal,
+  .table {
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+
+  .quantum-gradient,
+  .quantum-text-gradient {
+    background: none;
+    color: black;
+  }
+
+  .btn {
+    border: 1px solid #ddd;
+    background: white;
+    color: black;
+  }
+}
+
+/* Responsive Touch Targets */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .nav-link,
+  .toggle,
+  .quantum-toggle,
+  .search-suggestion-item,
+  .search-filter-chip,
+  .hotel-card,
+  .dashboard-nav-item {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    min-height: 44px;
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  .modal-overlay {
+    overscroll-behavior: contain;
+  }
+}
+
+/* Responsive Landscape Orientation */
+@media (orientation: landscape) and (max-height: 500px) {
+  .modal {
+    max-height: 90vh;
+  }
+
+  .navbar {
+    height: 60px;
+  }
+
+  .dashboard-sidebar {
+    height: 100vh;
+    overflow-y: auto;
+  }
+}
+
+/* Responsive High DPI Screens */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .quantum-border {
+    border-width: 0.5px;
+  }
+
+  .divider {
+    border-width: 0.5px;
+  }
+}
+
+/* Responsive Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .quantum-glass,
+  .card-glass,
+  .modal-overlay,
+  .nav-bg {
+    backdrop-filter: none;
+    background: var(--bg-secondary);
+  }
+
+  .modal-overlay {
+    background: rgba(10, 10, 15, 0.95);
+  }
+}
+
+/* Responsive Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --quantum-blue: #00ffff;
+    --quantum-purple: #ff00ff;
+    --quantum-pink: #ff00ff;
+    --quantum-green: #00ff00;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --text-tertiary: #999999;
+    --border-primary: #ffffff;
+    --border-secondary: #cccccc;
+  }
+
+  .btn-primary,
+  .badge-quantum,
+  .quantum-pricing-card-popular::before {
+    background: linear-gradient(135deg, 
+      #00ffff 0%,
+      #ff00ff 50%,
+      #00ff00 100%);
+  }
+}

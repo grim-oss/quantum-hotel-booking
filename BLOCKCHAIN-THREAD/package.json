@@ -1,0 +1,63 @@
+{
+  "name": "@blockchain/thread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./contracts": {
+      "import": "./dist/smart-contracts/index.js",
+      "types": "./dist/smart-contracts/index.d.ts"
+    },
+    "./wallet": {
+      "import": "./dist/web3-integration/index.js",
+      "types": "./dist/web3-integration/index.d.ts"
+    }
+  },
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "build:prod": "tsc && blockchain-optimizer",
+    "test": "vitest run && hardhat test",
+    "test:watch": "vitest",
+    "lint": "eslint src/**/*.{ts,tsx} && solhint src/**/*.sol",
+    "lint:fix": "eslint src/**/*.{ts,tsx} --fix && solhint --fix src/**/*.sol",
+    "type-check": "tsc --noEmit",
+    "thread:init": "node scripts/init-blockchain-thread.js",
+    "thread:sync": "node scripts/sync-blockchain-thread.js",
+    "entangle": "node scripts/entangle-blockchain.js",
+    "collapse": "node scripts/collapse-blockchain.js",
+    "blockchain:validate": "blockchain-validator",
+    "contract-check": "hardhat compile && solhint src/**/*.sol",
+    "network-check": "blockchain-network-checker",
+    "clean": "rm -rf dist artifacts cache node_modules/.cache",
+    "reset": "hardhat clean && node scripts/reset-blockchain.js",
+    "optimize": "blockchain-bundle-optimizer",
+    "health": "node scripts/check-blockchain-health.js",
+    "deploy": "hardhat run scripts/deploy.ts",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:testnet": "hardhat run scripts/deploy.ts --network testnet"
+  },
+  "dependencies": {
+    "@quantum/core": "workspace:*",
+    "@ai/thread": "workspace:*",
+    "@shared/types": "workspace:*",
+    "web3": "^4.0.0",
+    "ethers": "^6.0.0",
+    "starknet": "^5.20.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "hardhat": "^2.0.0",
+    "@nomicfoundation/hardhat-toolbox": "^3.0.0",
+    "solhint": "^3.0.0",
+    "@blockchain-dev/contract-validator": "^1.0.0",
+    "vitest": "^1.0.0"
+  }
+}

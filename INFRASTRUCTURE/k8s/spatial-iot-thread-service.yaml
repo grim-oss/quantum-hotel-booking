@@ -1,0 +1,26 @@
+# 11. spatial-iot-thread-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: spatial-iot-thread-service
+  namespace: quantum-hotel
+spec:
+  selector:
+    thread: spatial-iot
+  ports:
+  - name: spatial-api
+    port: 8084
+    targetPort: 8084
+  - name: iot-api
+    port: 8085
+    targetPort: 8085
+  - name: ar-vr-stream
+    port: 9000
+    targetPort: 9000
+    protocol: UDP
+  - name: spatial-metrics
+    port: 9400
+    targetPort: 9400
+  type: LoadBalancer  # For external IoT device access
+  externalTrafficPolicy: Local
+  loadBalancerIP: 10.0.100.100

@@ -1,0 +1,149 @@
+# 12. apps-thread-deployment.yaml - Customer Web & Admin Dashboard
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apps-thread
+  namespace: quantum-hotel
+  labels:
+    thread: apps
+    component: user-facing
+    multilingual: "true"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      thread: apps
+  template:
+    metadata:
+      labels:
+        thread: apps
+        multilingual: "true"
+        monitoring: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9500"
+        prometheus.io/scheme: "http"
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            preference:
+              matchExpressions:
+              - key: node-type
+                operator: In
+                values:
+                - web-optimized
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: thread
+                  operator: In
+                  values:
+                  - apps
+              topologyKey: "kubernetes.io/hostname"
+      containers:
+      - name: customer-web
+        image: quantumregistry/customer-web:v5.0.0
+        imagePullPolicy: Always
+        ports:
+        - name: web-http
+          containerPort: 80
+        - name: web-https
+          containerPort: 443
+        - name: web-metrics
+          containerPort: 9500
+        env:
+        - name: ALL_THREADS_URLS
+          value: |
+            QUANTUM_CORE: http://quantum-core-service:8080
+            AI_THREAD: http://ai-thread-service:8081
+            BLOCKCHAIN_THREAD: http://blockchain-thread-service:8545
+            SPATIAL_IOT_THREAD: http://spatial-iot-thread-service:8084
+        - name: SUPPORTED_LOCALES
+          value: "en,or,so,tr,am"
+        - name: QUANTUM_UI_ENABLED
+          value: "true"
+        - name: WASM_MODULES
+          value: "quantum-crypto.wasm,quantum-simulator.wasm"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1"
+          limits:
+            memory: "4Gi"
+            cpu: "2"
+        volumeMounts:
+        - name: web-assets
+          mountPath: /usr/share/nginx/html
+        - name: wasm-modules
+          mountPath: /var/www/wasm
+        - name: locales
+          mountPath: /var/www/locales
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 80
+            httpHeaders:
+            - name: X-Quantum-Health
+              value: "true"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /startup
+            port: 80
+          failureThreshold: 30
+          periodSeconds: 10
+      - name: admin-dashboard
+        image: quantumregistry/admin-dashboard:v3.2.0
+        ports:
+        - name: admin-api
+          containerPort: 8086
+        env:
+        - name: MONITORING_ENABLED
+          value: "true"
+        - name: THREAD_MONITOR_URLS
+          value: |
+            quantum: http://quantum-core-service:9100/metrics
+            ai: http://ai-thread-service:9200/metrics
+            blockchain: http://blockchain-thread-service:9300/metrics
+            spatial: http://spatial-iot-thread-service:9400/metrics
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "0.5"
+          limits:
+            memory: "2Gi"
+            cpu: "1"
+        volumeMounts:
+        - name: admin-data
+          mountPath: /var/admin/data
+      initContainers:
+      - name: wasm-loader
+        image: quantumregistry/wasm-loader:v1.0.0
+        command: ['sh', '-c', 'cp /wasm/*.wasm /var/wasm-modules/']
+        volumeMounts:
+        - name: wasm-modules
+          mountPath: /var/wasm-modules
+      volumes:
+      - name: web-assets
+        emptyDir: {}
+      - name: wasm-modules
+        emptyDir:
+          sizeLimit: 100Mi
+      - name: locales
+        configMap:
+          name: locales-config
+      - name: admin-data
+        emptyDir:
+          sizeLimit: 500Mi

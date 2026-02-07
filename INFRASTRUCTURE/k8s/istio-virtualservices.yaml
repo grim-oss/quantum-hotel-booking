@@ -1,0 +1,74 @@
+# 20. istio-virtualservices.yaml - Service mesh configuration
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: quantum-thread-vs
+  namespace: quantum-hotel
+spec:
+  hosts:
+  - "quantum-core-service.quantum-hotel.svc.cluster.local"
+  http:
+  - match:
+    - headers:
+        x-quantum-thread:
+          exact: "ai"
+    route:
+    - destination:
+        host: quantum-core-service
+        port:
+          number: 8080
+      weight: 100
+    timeout: 30s
+    retries:
+      attempts: 3
+      perTryTimeout: 10s
+  - match:
+    - headers:
+        x-quantum-thread:
+          exact: "blockchain"
+    route:
+    - destination:
+        host: quantum-core-service
+        port:
+          number: 8080
+      weight: 100
+    timeout: 60s
+  - match:
+    - headers:
+        x-quantum-thread:
+          exact: "spatial-iot"
+    route:
+    - destination:
+        host: quantum-core-service
+        port:
+          number: 8080
+      weight: 100
+    timeout: 10s
+---
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: quantum-core-dr
+  namespace: quantum-hotel
+spec:
+  host: quantum-core-service
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 1000
+        connectTimeout: 30s
+      http:
+        http2MaxRequests: 1000
+        maxRequestsPerConnection: 10
+    outlierDetection:
+      consecutive5xxErrors: 5
+      interval: 30s
+      baseEjectionTime: 60s
+      maxEjectionPercent: 50
+  subsets:
+  - name: v1
+    labels:
+      version: v1
+  - name: v2
+    labels:
+      version: v2

@@ -1,0 +1,688 @@
+/* ==========================================================================
+   QUANTUM AR/VR STYLES - Augmented and Virtual Reality specific styles
+   ========================================================================== */
+
+/* AR/VR Container */
+.ar-vr-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-void);
+  overflow: hidden;
+  z-index: var(--z-quantum);
+}
+
+.ar-vr-viewport {
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* AR/VR Controls */
+.ar-vr-controls {
+  position: absolute;
+  bottom: var(--space-13);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-5);
+  z-index: calc(var(--z-quantum) + 1);
+  background: rgba(10, 10, 15, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.ar-vr-control-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-quantum);
+  position: relative;
+  overflow: hidden;
+}
+
+.ar-vr-control-btn:hover {
+  border-color: var(--quantum-blue);
+  background: var(--quantum-energy);
+  transform: scale(1.1);
+}
+
+.ar-vr-control-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-quantum);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.ar-vr-control-btn:hover::before {
+  opacity: 0.2;
+}
+
+.ar-vr-control-btn svg {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* AR/VR Scene */
+.ar-vr-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.ar-vr-object {
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ar-vr-object.interactive {
+  cursor: pointer;
+}
+
+.ar-vr-object.interactive:hover {
+  transform: scale(1.05);
+}
+
+.ar-vr-object.selected {
+  outline: 3px solid var(--quantum-blue);
+  outline-offset: 5px;
+}
+
+/* AR/VR HUD (Heads-Up Display) */
+.ar-vr-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: calc(var(--z-quantum) + 2);
+}
+
+.hud-element {
+  position: absolute;
+  pointer-events: auto;
+  background: rgba(10, 10, 15, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  transform: translateZ(100px);
+}
+
+.hud-info-panel {
+  top: var(--space-13);
+  left: var(--space-13);
+  max-width: 300px;
+}
+
+.hud-stats-panel {
+  top: var(--space-13);
+  right: var(--space-13);
+  min-width: 200px;
+}
+
+.hud-minimap {
+  bottom: var(--space-13);
+  right: var(--space-13);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--quantum-blue);
+}
+
+.hud-toolbar {
+  bottom: var(--space-13);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--space-3);
+  background: rgba(10, 10, 15, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3);
+}
+
+.hud-tool {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition-quantum);
+}
+
+.hud-tool:hover {
+  background: var(--quantum-energy);
+  color: var(--quantum-blue);
+}
+
+.hud-tool.active {
+  background: var(--quantum-entanglement);
+  color: var(--quantum-blue);
+  border: 1px solid var(--quantum-blue);
+}
+
+/* AR/VR Cursor */
+.ar-vr-cursor {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--quantum-blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: calc(var(--z-quantum) + 3);
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+
+.ar-vr-cursor::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--quantum-blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ar-vr-cursor.clicking {
+  transform: translate(-50%, -50%) scale(0.8);
+  border-color: var(--quantum-pink);
+}
+
+.ar-vr-cursor.hovering {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: var(--quantum-green);
+}
+
+/* AR/VR Reticle */
+.ar-vr-reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: calc(var(--z-quantum) + 3);
+}
+
+.reticle-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid var(--quantum-blue);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.reticle-circle-outer {
+  width: 40px;
+  height: 40px;
+  animation: reticle-pulse 2s infinite;
+}
+
+.reticle-circle-inner {
+  width: 20px;
+  height: 20px;
+  animation: reticle-pulse 2s infinite reverse;
+}
+
+.reticle-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--quantum-blue);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes reticle-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* AR/VR Loading */
+.ar-vr-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-void);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-quantum) + 10);
+}
+
+.ar-vr-loading-progress {
+  width: 300px;
+  height: 4px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-8);
+}
+
+.ar-vr-loading-progress-bar {
+  height: 100%;
+  background: var(--gradient-quantum);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ar-vr-loading-progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s infinite linear;
+}
+
+.ar-vr-loading-text {
+  font-family: var(--font-display);
+  color: var(--quantum-blue);
+  font-size: var(--text-lg);
+  margin-top: var(--space-8);
+  animation: quantum-pulse 2s infinite;
+}
+
+/* AR/VR Teleportation */
+.teleportation-indicator {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 3px dashed var(--quantum-green);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.teleportation-indicator.visible {
+  opacity: 0.7;
+  transform: scale(1);
+  animation: teleportation-pulse 1.5s infinite;
+}
+
+@keyframes teleportation-pulse {
+  0%, 100% {
+    border-width: 3px;
+    opacity: 0.7;
+  }
+  50% {
+    border-width: 5px;
+    opacity: 0.9;
+  }
+}
+
+/* AR/VR Interaction Zones */
+.interaction-zone {
+  position: absolute;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color 0.3s ease;
+}
+
+.interaction-zone.highlighted {
+  border-color: var(--quantum-blue);
+  animation: zone-highlight 1.5s infinite;
+}
+
+@keyframes zone-highlight {
+  0%, 100% {
+    border-color: var(--quantum-blue);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+  }
+  50% {
+    border-color: var(--quantum-pink);
+    box-shadow: 0 0 20px rgba(255, 0, 230, 0.5);
+  }
+}
+
+/* AR/VR Spatial Audio */
+.spatial-audio-indicator {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, 
+    rgba(0, 243, 255, 0.8) 0%,
+    rgba(0, 243, 255, 0.4) 50%,
+    transparent 70%);
+  pointer-events: none;
+  animation: audio-pulse 2s infinite;
+}
+
+@keyframes audio-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+/* AR/VR Depth Layers */
+.depth-layer-1 {
+  transform: translateZ(100px);
+}
+
+.depth-layer-2 {
+  transform: translateZ(200px);
+}
+
+.depth-layer-3 {
+  transform: translateZ(300px);
+}
+
+.depth-layer-4 {
+  transform: translateZ(400px);
+}
+
+.depth-layer-5 {
+  transform: translateZ(500px);
+}
+
+/* AR/VR Parallax */
+.parallax-container {
+  perspective: 1000px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  height: 100vh;
+}
+
+.parallax-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.parallax-layer-1 {
+  transform: translateZ(-1000px) scale(2);
+}
+
+.parallax-layer-2 {
+  transform: translateZ(-500px) scale(1.5);
+}
+
+.parallax-layer-3 {
+  transform: translateZ(0);
+}
+
+.parallax-layer-4 {
+  transform: translateZ(500px) scale(0.5);
+}
+
+/* AR/VR Immersive Mode */
+.immersive-mode {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.immersive-mode .ar-vr-controls {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.immersive-mode .ar-vr-controls:hover {
+  opacity: 1;
+}
+
+/* AR/VR Grid System */
+.ar-vr-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.grid-line {
+  position: absolute;
+  background: var(--quantum-blue);
+}
+
+.grid-line-horizontal {
+  width: 100%;
+  height: 1px;
+  left: 0;
+}
+
+.grid-line-vertical {
+  width: 1px;
+  height: 100%;
+  top: 0;
+}
+
+/* AR/VR Measurement Tool */
+.measurement-line {
+  position: absolute;
+  background: var(--quantum-green);
+  height: 2px;
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: calc(var(--z-quantum) + 5);
+}
+
+.measurement-label {
+  position: absolute;
+  background: rgba(10, 10, 15, 0.9);
+  border: 1px solid var(--quantum-green);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--quantum-green);
+  pointer-events: none;
+  z-index: calc(var(--z-quantum) + 5);
+  transform: translate(-50%, -100%);
+}
+
+/* AR/VR Cross-Platform Styles */
+@media (orientation: portrait) {
+  .ar-vr-container {
+    transform: rotate(90deg);
+    transform-origin: center center;
+    width: 100vh;
+    height: 100vw;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+/* AR/VR Performance Modes */
+.performance-mode-low .ar-vr-object {
+  transition: none;
+  animation: none;
+}
+
+.performance-mode-low .particle-effect {
+  display: none;
+}
+
+.performance-mode-low .ar-vr-grid {
+  display: none;
+}
+
+.performance-mode-high {
+  /* Enhanced effects for high-performance devices */
+}
+
+/* AR/VR Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ar-vr-container * {
+    animation: none !important;
+    transition: none !important;
+  }
+  
+  .teleportation-indicator,
+  .spatial-audio-indicator {
+    display: none;
+  }
+}
+
+/* AR/VR Loading States */
+.ar-vr-loading-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-quantum) + 100);
+}
+
+.ar-vr-loading-state-content {
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-13);
+}
+
+/* AR/VR Error States */
+.ar-vr-error-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-quantum) + 100);
+}
+
+.ar-vr-error-state-content {
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-13);
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.ar-vr-error-icon {
+  font-size: 48px;
+  color: #ff4757;
+  margin-bottom: var(--space-8);
+}
+
+.ar-vr-error-title {
+  color: #ff4757;
+  margin-bottom: var(--space-5);
+}
+
+.ar-vr-error-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}
+
+/* AR/VR Success States */
+.ar-vr-success-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-void);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-quantum) + 100);
+}
+
+.ar-vr-success-state-content {
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-13);
+  background: rgba(0, 255, 157, 0.1);
+  border: 1px solid rgba(0, 255, 157, 0.3);
+  border-radius: var(--radius-lg);
+}
+
+.ar-vr-success-icon {
+  font-size: 48px;
+  color: var(--quantum-green);
+  margin-bottom: var(--space-8);
+}
+
+.ar-vr-success-title {
+  color: var(--quantum-green);
+  margin-bottom: var(--space-5);
+}
+
+.ar-vr-success-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-8);
+}

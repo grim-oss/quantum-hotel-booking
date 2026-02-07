@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Thread Orchestration Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/quantum-favicon.svg">
+    
+    <!-- Quantum Theme -->
+    <meta name="theme-color" content="#0f0f23">
+    <meta name="description" content="Real-time quantum thread orchestration dashboard for EVIA Ultimate Hotel Booking">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Quantum CSS Variables -->
+    <style>
+        :root {
+            --quantum-primary: #00ff9d;
+            --quantum-secondary: #00d4ff;
+            --quantum-accent: #ff00c3;
+            --quantum-bg: #0f0f23;
+            --quantum-card: #1a1a2e;
+            --quantum-border: #2a2a3e;
+            --quantum-glow: rgba(0, 255, 157, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--quantum-bg);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        #root {
+            min-height: 100vh;
+        }
+        
+        /* Quantum Pulse Animation */
+        @keyframes quantum-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        @keyframes entanglement-wave {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.2); opacity: 0; }
+        }
+        
+        /* Loading Quantum State */
+        .quantum-loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--quantum-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        
+        .quantum-loader::before {
+            content: '';
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--quantum-primary);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Quantum Preloader -->
+    <div class="quantum-loader" id="quantum-loader">
+        <div class="quantum-loader-content">
+            <div class="quantum-pulse"></div>
+            <span style="margin-top: 20px; color: var(--quantum-primary); font-family: 'JetBrains Mono', monospace;">
+                Initializing Quantum Threads...
+            </span>
+        </div>
+    </div>
+    
+    <!-- Root Element -->
+    <div id="root"></div>
+    
+    <!-- Quantum WASM -->
+    <script type="module">
+        // Remove loader when app is ready
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('quantum-loader');
+                loader.style.opacity = '0';
+                loader.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => loader.remove(), 500);
+            }, 1000);
+        });
+    </script>
+    
+    <!-- Vite -->
+    <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+# 6. ai-thread-deployment.yaml - AI Thread
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-thread
+  namespace: quantum-hotel
+  labels:
+    thread: ai
+    component: personal-assistant
+    quantum-enhanced: "true"
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      thread: ai
+  template:
+    metadata:
+      labels:
+        thread: ai
+        quantum-enhanced: "true"
+        monitoring: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9200"
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: thread
+                  operator: In
+                  values:
+                  - ai
+              topologyKey: "kubernetes.io/hostname"
+      containers:
+      - name: eva-ai
+        image: quantumregistry/eva-ai-assistant:v4.0.0
+        imagePullPolicy: Always
+        ports:
+        - name: ai-api
+          containerPort: 8081
+        - name: ai-metrics
+          containerPort: 9200
+        env:
+        - name: QUANTUM_CORE_URL
+          value: "http://quantum-core-service:8080"
+        - name: AI_MODELS_CONFIG
+          valueFrom:
+            configMapKeyRef:
+              name: quantum-core-config
+              key: quantum-threads.yml
+        - name: AI_MODEL_WEIGHTS
+          valueFrom:
+            secretKeyRef:
+              name: quantum-keys
+              key: ai-model-weights
+        - name: QUANTUM_MEMORY_QUBITS
+          value: "512"
+        - name: EMOTION_QUBITS_ENABLED
+          value: "true"
+        - name: WISDOM_QUBITS_ENABLED
+          value: "true"
+        resources:
+          requests:
+            memory: "8Gi"
+            cpu: "4"
+            nvidia.com/gpu: 1
+          limits:
+            memory: "16Gi"
+            cpu: "8"
+            nvidia.com/gpu: 1
+        volumeMounts:
+        - name: ai-model-storage
+          mountPath: /var/ai/models
+        - name: memory-bank
+          mountPath: /var/ai/memory
+        livenessProbe:
+          httpGet:
+            path: /ai/health
+            port: 8081
+          initialDelaySeconds: 45
+          periodSeconds: 15
+        readinessProbe:
+          tcpSocket:
+            port: 8081
+          initialDelaySeconds: 10
+          periodSeconds: 5
+      - name: emotion-detector
+        image: quantumregistry/quantum-emotion-detector:v2.5.0
+        ports:
+        - name: emotion-api
+          containerPort: 8082
+        env:
+        - name: QUANTUM_NN_ENABLED
+          value: "true"
+        - name: MAX_CONCURRENT_DETECTIONS
+          value: "1000"
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+        volumeMounts:
+        - name: emotion-data
+          mountPath: /var/emotion/data
+      volumes:
+      - name: ai-model-storage
+        persistentVolumeClaim:
+          claimName: ai-models-pvc
+      - name: memory-bank
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Gi
+      - name: emotion-data
+        emptyDir:
+          sizeLimit: 1Gi

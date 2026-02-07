@@ -1,0 +1,81 @@
+# docker-compose.dev.yml
+# ======================
+version: '3.8'
+
+services:
+  quantum-core-1:
+    build:
+      context: ../quantum-core-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.quantum.dev
+    environment:
+      - NODE_ENV=development
+      - QUANTUM_DEBUG=true
+      - HOT_RELOAD=true
+    volumes:
+      - ../quantum-core-thread/src:/app/src
+      - ../quantum-core-thread/tests:/app/tests
+    command: ["pnpm", "run", "dev:quantum"]
+
+  ai-eva:
+    build:
+      context: ../ai-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.ai.dev
+    environment:
+      - NODE_ENV=development
+      - AI_DEBUG=true
+      - TRAINING_MODE=true
+    volumes:
+      - ../ai-thread/src:/app/src
+      - ../ai-thread/tests:/app/tests
+    command: ["pnpm", "run", "dev:ai"]
+
+  customer-web:
+    build:
+      context: ../apps-thread/customer-web
+      dockerfile: ../infrastructure/docker/Dockerfile.apps.dev
+    environment:
+      - NODE_ENV=development
+      - VITE_DEV=true
+    volumes:
+      - ../apps-thread/customer-web/src:/app/src
+      - ../apps-thread/customer-web/public:/app/public
+    command: ["pnpm", "run", "dev"]
+
+  # Development tools
+  quantum-dev-tools:
+    image: node:20-alpine
+    container_name: quantum-dev-tools
+    volumes:
+      - ../:/app
+      - /var/run/docker.sock:/var/run/docker.sock
+    working_dir: /app
+    command: ["tail", "-f", "/dev/null"]
+    networks:
+      - quantum-net
+      - ai-net
+      - blockchain-net
+
+  # Development database
+  post-quantum-db-dev:
+    image: postgres:15-alpine
+    container_name: post-quantum-db-dev
+    environment:
+      - POSTGRES_USER=quantum_dev
+      - POSTGRES_PASSWORD=dev_password
+      - POSTGRES_DB=quantum_hotel_dev
+    ports:
+      - "5433:5432"
+    volumes:
+      - post-quantum-dev-data:/var/lib/postgresql/data
+      - ./db-init-dev:/docker-entrypoint-initdb.d
+    networks:
+      - db-net
+
+  # Development cache
+  quantum-cache-dev:
+    image: redis:7-alpine
+    container_name: quantum-cache-dev
+    ports:
+      - "6381:6379"
+    networks:
+      - cache-net

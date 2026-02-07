@@ -1,0 +1,74 @@
+# values/prometheus-values.yaml
+# Prometheus configuration for quantum metrics
+
+prometheus:
+  prometheusSpec:
+    retention: 30d
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: quantum-fast
+          accessModes: ["ReadWriteOnce"]
+          resources:
+            requests:
+              storage: 100Gi
+
+    resources:
+      requests:
+        memory: 4Gi
+        cpu: 2
+      limits:
+        memory: 8Gi
+        cpu: 4
+
+    additionalScrapeConfigs:
+      - job_name: "quantum-core-pods"
+        kubernetes_sd_configs:
+          - role: pod
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_thread]
+            action: keep
+            regex: quantum
+          - source_labels: [__meta_kubernetes_pod_container_port_number]
+            action: keep
+            regex: 9100|9101
+
+      - job_name: "ai-thread-pods"
+        kubernetes_sd_configs:
+          - role: pod
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_thread]
+            action: keep
+            regex: ai
+          - source_labels: [__meta_kubernetes_pod_container_port_number]
+            action: keep
+            regex: 8100|8101|8102
+
+alertmanager:
+  config:
+    global:
+      slack_api_url: "${SLACK_WEBHOOK_URL}"
+
+    route:
+      group_by: ["job", "severity"]
+      group_wait: 30s
+      group_interval: 5m
+      repeat_interval: 12h
+      receiver: "slack-notifications"
+      routes:
+        - match:
+            severity: critical
+          receiver: "slack-critical"
+
+    receivers:
+      - name: "slack-notifications"
+        slack_configs:
+          - channel: "#quantum-alerts"
+            title: "{{ .GroupLabels.alertname }}"
+            text: "{{ .CommonAnnotations.summary }}"
+
+      - name: "slack-critical"
+        slack_configs:
+          - channel: "#quantum-critical"
+            title: "🚨 CRITICAL: {{ .GroupLabels.alertname }}"
+            text: "{{ .CommonAnnotations.description }}"

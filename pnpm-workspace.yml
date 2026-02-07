@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "QUANTUM-CORE-THREAD"
+  - "AI-THREAD"
+  - "BLOCKCHAIN-THREAD"
+  - "SPATIAL-IOT-THREAD"
+  - "THREAD-ORCHESTRATION"
+  - "SHARED/*"

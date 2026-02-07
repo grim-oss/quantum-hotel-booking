@@ -1,0 +1,83 @@
+# Dockerfile.quantum-simulator
+# ============================
+FROM ubuntu:22.04 as builder
+
+# Install quantum simulator dependencies
+RUN apt-get update && apt-get install -y \
+    python3.10 \
+    python3-pip \
+    git \
+    build-essential \
+    cmake \
+    libboost-all-dev \
+    libeigen3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Clone and build Qiskit Aer simulator
+RUN git clone https://github.com/Qiskit/qiskit-aer.git && \
+    cd qiskit-aer && \
+    pip3 install . && \
+    cd ..
+
+# Install other quantum simulators
+RUN pip3 install \
+    qiskit-ibm-runtime \
+    cirq \
+    pennylane \
+    forest-benchmarking
+
+# Install Node.js dependencies
+RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+    apt-get install -y nodejs
+
+COPY package*.json ./
+COPY tsconfig.json ./
+
+RUN npm install
+
+# Copy quantum simulator code
+COPY quantum-simulator .
+
+# Build simulator
+RUN npm run build
+
+# Production stage
+FROM ubuntu:22.04
+
+# Install runtime dependencies
+RUN apt-get update && apt-get install -y \
+    python3.10 \
+    python3-pip \
+    nodejs \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy Python dependencies
+COPY --from=builder /usr/local/lib/python3.10/dist-packages /usr/local/lib/python3.10/dist-packages
+
+# Copy built application
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json .
+
+# Create simulator user
+RUN groupadd -r simulator && useradd -r -g simulator simulator
+
+USER simulator
+
+# Create simulation directory
+RUN mkdir -p /app/simulations
+
+# Expose ports
+EXPOSE 9500 9501
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:9500/health || exit 1
+
+# Start quantum simulator
+CMD ["node", "dist/index.js"]

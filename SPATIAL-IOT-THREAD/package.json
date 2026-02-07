@@ -1,0 +1,246 @@
+{
+  "name": "@evia/spatial-iot-thread",
+  "version": "1.0.0-quantum",
+  "description": "Quantum-enhanced Spatial Computing & IoT Integration Thread",
+  "type": "module",
+  "main": "dist/spatial-iot-thread.js",
+  "types": "dist/spatial-iot-thread.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/spatial-iot-thread.js",
+      "types": "./dist/spatial-iot-thread.d.ts",
+      "quantum": "./dist/quantum/spatial-iot-thread.qasm"
+    },
+    "./ar-vr": {
+      "import": "./dist/ar-vr/index.js",
+      "types": "./dist/ar-vr/index.d.ts"
+    },
+    "./iot": {
+      "import": "./dist/iot-devices/index.js",
+      "types": "./dist/iot-devices/index.d.ts"
+    },
+    "./physics": {
+      "import": "./dist/spatial-physics/index.js",
+      "types": "./dist/spatial-physics/index.d.ts"
+    },
+    "./quantum": {
+      "import": "./dist/quantum-integration/index.js",
+      "types": "./dist/quantum-integration/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "quantum",
+    "!**/*.test.*",
+    "!**/*.spec.*",
+    "!__tests__"
+  ],
+  
+  "scripts": {
+    "build": "tsc --build --force",
+    "build:quantum": "tsc --project tsconfig.quantum.json",
+    "build:wasm": "make -C wasm quantum-spatial",
+    "dev": "tsc --watch --preserveWatchOutput",
+    "dev:quantum": "quantum-dev-server --thread spatial",
+    "test": "vitest run --reporter=verbose",
+    "test:quantum": "quantum-test-runner --thread spatial",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "lint": "eslint src --ext .ts,.tsx --fix",
+    "lint:quantum": "quantum-linter --entanglement-check",
+    "typecheck": "tsc --noEmit --project tsconfig.typecheck.json",
+    "typecheck:quantum": "quantum-type-checker --superposition",
+    "clean": "rm -rf dist node_modules/.cache .tsbuildinfo .quantum",
+    "clean:quantum": "quantum-cleaner --collapse-states",
+    "generate:types": "tsc --emitDeclarationOnly --outDir dist/types",
+    "generate:quantum-types": "quantum-type-generator --thread spatial",
+    "entangle": "quantum-entangler --with ai-thread,blockchain-thread",
+    "measure": "quantum-measurer --thread spatial --precision 0.99",
+    "superposition": "quantum-superposition --states 8",
+    "teleport": "quantum-teleporter --to quantum-core",
+    "coherence": "quantum-coherence-check --duration 5000"
+  },
+  
+  "dependencies": {
+  
+    "@evia/quantum-core-thread": "workspace:*",
+    "quantum-circuit": "^3.0.0",
+    "quantum-entanglement": "^2.5.0",
+    "quantum-superposition": "^1.8.0",
+    "quantum-teleportation": "^0.9.0",
+    
+    
+    "@evia/ai-thread": "workspace:*",
+    "quantum-neural-networks": "^0.7.0",
+    "quantum-emotion": "^1.2.0",
+    
+    
+    "@evia/blockchain-thread": "workspace:*",
+    "web3": "^4.0.0",
+    "ethers": "^6.0.0",
+    "quantum-proof-crypto": "^0.5.0",
+    
+  
+    "three": "^0.158.0",
+    "@react-three/fiber": "^8.14.0",
+    "@react-three/drei": "^9.94.0",
+    "@react-three/xr": "^9.3.0",
+    "webxr": "^1.0.0",
+    "webgpu": "^0.1.0",
+    "babylonjs": "^6.0.0",
+    
+    
+    "mqtt": "^5.0.0",
+    "ws": "^8.14.0",
+    "serialport": "^12.0.0",
+    "bluetooth-hci-socket": "^0.5.0",
+    "zigbee-herdsman": "^0.17.0",
+    "iot-device-sdk": "^2.3.0",
+    
+    
+    "ar.js": "^3.4.0",
+    "aframe": "^1.4.0",
+    "model-viewer": "^3.0.0",
+    "webxr-polyfill": "^2.0.0",
+    
+    
+    "cannon-es": "^0.20.0",
+    "rapier": "^0.11.0",
+    "gl-matrix": "^3.4.3",
+    "quaternion": "^2.0.0",
+    
+    
+    "quantum-physics": "^0.6.0",
+    "spatial-hashing": "^1.2.0",
+    "octree-js": "^1.0.0",
+    "quantum-collision": "^0.3.0",
+    
+    
+    "rxjs": "^7.8.0",
+    "lodash-es": "^4.17.21",
+    "uuid": "^9.0.0",
+    "date-fns": "^3.0.0",
+    "zod": "^3.22.0"
+  },
+  
+  "devDependencies": {
+    
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0",
+    "tsx": "^4.0.0",
+    
+    
+    "quantum-dev-tools": "^0.8.0",
+    "quantum-test-framework": "^0.4.0",
+    "quantum-debugger": "^0.2.0",
+    
+   
+    "vitest": "^1.0.0",
+    "@vitest/ui": "^1.0.0",
+    "jsdom": "^23.0.0",
+    "@testing-library/react": "^14.0.0",
+    "happy-dom": "^12.0.0",
+    
+    
+    "eslint": "^8.55.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "prettier": "^3.1.0",
+    "eslint-config-prettier": "^9.0.0",
+    
+   
+    "@types/three": "^0.158.0",
+    "@types/webxr": "^0.5.0",
+    "@types/mqtt": "^2.5.0",
+    "@types/ws": "^8.5.0",
+    
+    
+    "vite": "^5.0.0",
+    "rollup": "^4.0.0",
+    "esbuild": "^0.19.0",
+    
+    
+    "wasm-pack": "^0.12.0",
+    "@assemblyscript/loader": "^0.27.0"
+  },
+  
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  
+  "engines": {
+    "node": ">=18.17.0",
+    "npm": ">=9.0.0",
+    "quantum": ">=0.5.0"
+  },
+  
+  "os": [
+    "darwin",
+    "linux",
+    "win32"
+  ],
+  
+  "cpu": [
+    "x64",
+    "arm64"
+  ],
+  
+  "keywords": [
+    "quantum",
+    "spatial",
+    "iot",
+    "ar",
+    "vr",
+    "webxr",
+    "threejs",
+    "blockchain",
+    "ai",
+    "thread",
+    "entanglement",
+    "superposition",
+    "evia",
+    "hotel-booking"
+  ],
+  
+  "author": "EVIA Quantum Team <quantum@evia.ai>",
+  "license": "Quantum-Commercial",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evia/ultimate-hotel-booking.git",
+    "directory": "spatial-iot-thread"
+  },
+  
+  "bugs": {
+    "url": "https://github.com/evia/ultimate-hotel-booking/issues",
+    "quantum": "quantum://bug-report.spatial"
+  },
+  
+  "homepage": "https://evia.ai/spatial-iot",
+  "funding": {
+    "type": "quantum",
+    "url": "https://evia.ai/fund-quantum"
+  },
+  
+  "quantum-config": {
+    "maxEntanglements": 256,
+    "superpositionStates": 8,
+    "teleportationRange": 1000,
+    "coherenceTime": 5000,
+    "measurementPrecision": 0.99
+  },
+  
+  "spatial-config": {
+    "maxDevices": 1000,
+    "arFps": 90,
+    "vrFps": 120,
+    "physicsSteps": 144,
+    "quantumRendering": true
+  },
+  
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://quantum.npm.evia.ai",
+    "quantum-sign": true
+  }
+}

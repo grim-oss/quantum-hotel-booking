@@ -1,0 +1,69 @@
+/* APPS-THREAD/customer-web/src/styles/quantum-locale.css */
+.quantum-locale-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.quantum-spinner {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+
+.qubit {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+  animation: quantum-spin 2s infinite linear;
+}
+
+.qubit1 {
+  top: 0;
+  left: 40px;
+  animation-delay: 0s;
+}
+
+.qubit2 {
+  top: 40px;
+  right: 0;
+  animation-delay: 0.5s;
+}
+
+.qubit3 {
+  bottom: 0;
+  left: 40px;
+  animation-delay: 1s;
+}
+
+@keyframes quantum-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.5); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.quantum-select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.quantum-select:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quantum-select option {
+  background: #1a202c;
+  color: white;
+}

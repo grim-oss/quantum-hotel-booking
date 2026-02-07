@@ -1,0 +1,81 @@
+
+  "meta": {
+    "language": "English",
+    "region": "International",
+    "encoding": "UTF-8",
+    "rtl": false
+  },
+  "quantum": {
+    "superposition": "A room exists in multiple states simultaneously",
+    "entanglement": "Quantum entangled states",
+    "state": "Qubit State",
+    "circuit": "Quantum Circuit",
+    "measurement": "Quantum Measurement",
+    "quantumSearch": "Quantum Search",
+    "parallelWorlds": "Parallel Universes"
+  },
+  "ai": {
+    "eva": "Eva AI",
+    "assistant": "AI Assistant",
+    "personalized": "Personalized",
+    "emotion": "Emotion",
+    "memory": "Memory",
+    "wisdom": "Wisdom",
+    "consciousness": "Consciousness"
+  },
+  "hotel": {
+    "booking": "Hotel Booking",
+    "checkIn": "Check-in",
+    "checkOut": "Check-out",
+    "room": "Room",
+    "suite": "Suite",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "quantumSuite": "Quantum Suite",
+    "entangledRoom": "Entangled Room"
+  },
+  "nft": {
+    "experience": "AI Experience",
+    "mint": "Mint NFT",
+    "collectible": "Collectible",
+    "provenance": "Provenance",
+    "blockchain": "Blockchain",
+    "quantumProof": "Quantum Proof"
+  },
+  "spatial": {
+    "ar": "Augmented Reality",
+    "vr": "Virtual Reality",
+    "hologram": "Hologram",
+    "teleport": "Teleport",
+    "dimension": "Dimension"
+  },
+  "auth": {
+    "login": "Login",
+    "signup": "Sign Up",
+    "quantumAuth": "Quantum Authentication",
+    "biometric": "Biometric",
+    "retina": "Retina Scan"
+  },
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "bookNow": "Book Now",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "success": "Completed successfully"
+  },
+  "time": {
+    "quantumTime": "Quantum Time",
+    "superpositionTime": "Exists in multiple timelines",
+    "temporal": "Temporal"
+  },
+  "currency": {
+    "nakfa": "Nakfa",
+    "birr": "Birr",
+    "quantumToken": "Quantum Token",
+    "nftCredit": "NFT Credit"
+  }
+}

@@ -1,0 +1,69 @@
+# 18. custom-metrics.yaml - Quantum-specific metrics
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quantum-metrics-config
+  namespace: quantum-hotel
+data:
+  custom-metrics.yml: |
+    metrics:
+      quantum_qubits_usage:
+        type: gauge
+        description: "Number of qubits currently in use"
+        query: |
+          SELECT COUNT(*) FROM quantum_states
+          WHERE state != '|0⟩'
+        per_pod: true
+        labels:
+          thread: quantum-core
+      
+      entanglement_pairs_active:
+        type: gauge
+        description: "Active entanglement pairs between threads"
+        query: |
+          SELECT COUNT(*) FROM entanglement_pairs
+          WHERE status = 'active'
+        labels:
+          from_thread: "{{.from}}"
+          to_thread: "{{.to}}"
+      
+      ai_memory_qubits:
+        type: gauge
+        description: "Memory qubits allocated to AI"
+        query: |
+          SELECT qubit_count FROM ai_memory
+          WHERE thread = 'ai'
+        per_pod: true
+      
+      blockchain_transactions_quantum:
+        type: counter
+        description: "Quantum-secured transactions"
+        query: |
+          SELECT COUNT(*) FROM transactions
+          WHERE quantum_proof = true
+        labels:
+          network: "{{.network}}"
+      
+      iot_devices_connected:
+        type: gauge
+        description: "IoT devices currently connected"
+        query: |
+          SELECT COUNT(*) FROM iot_devices
+          WHERE status = 'connected'
+        per_pod: true
+      
+      ar_vr_streams_active:
+        type: gauge
+        description: "Active AR/VR streams"
+        query: |
+          SELECT COUNT(*) FROM ar_vr_streams
+          WHERE status = 'streaming'
+        per_pod: true
+      
+      concurrent_users:
+        type: gauge
+        description: "Concurrent users on apps thread"
+        query: |
+          SELECT COUNT(DISTINCT session_id) FROM user_sessions
+          WHERE last_active > NOW() - INTERVAL '5 minutes'
+        per_pod: false

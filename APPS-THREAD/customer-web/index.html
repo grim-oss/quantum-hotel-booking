@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-quantum-theme="entangled" data-locale="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Quantum-Enhanced Hotel Booking Experience with AI, Blockchain & Spatial Computing" />
+    <meta name="theme-color" content="#0f172a" />
+    
+    <!-- Quantum Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    
+    <!-- Quantum Preloads -->
+    <link rel="preload" href="/wasm/quantum-crypto.wasm" as="fetch" type="application/wasm" crossorigin />
+    <link rel="preload" href="/wasm/quantum-simulator.wasm" as="fetch" type="application/wasm" crossorigin />
+    <link rel="preload" href="/locales/en.json" as="fetch" crossorigin />
+    
+    <!-- Quantum Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    
+    <!-- Quantum CSS -->
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <link rel="stylesheet" href="/src/styles/quantum-theme.css" />
+    
+    <title>EVIΛ | Quantum Hotel Booking</title>
+</head>
+<body data-quantum-state="loading" data-thread-connected="false">
+    <!-- Quantum Loading Screen -->
+    <div id="quantum-loader" class="quantum-loader active">
+        <div class="quantum-spinner">
+            <div class="qubit-particle"></div>
+            <div class="qubit-particle"></div>
+            <div class="qubit-particle"></div>
+        </div>
+        <div class="loader-text">Entangling Quantum Threads...</div>
+        <div class="loader-progress">
+            <div class="progress-bar" data-progress="0"></div>
+        </div>
+    </div>
+
+    <!-- Quantum Root -->
+    <div id="quantum-root" class="quantum-root hidden">
+        <div class="quantum-entanglement-overlay"></div>
+        <div class="quantum-superposition-container"></div>
+    </div>
+
+    <!-- Quantum Error Boundary -->
+    <div id="quantum-error" class="quantum-error hidden">
+        <div class="error-container">
+            <div class="error-icon">⚡</div>
+            <h2>Quantum Decoherence Detected</h2>
+            <p>The quantum threads have lost coherence. Please refresh to reinitialize.</p>
+            <button onclick="window.quantumRecovery.recover()" class="quantum-btn">Recover State</button>
+        </div>
+    </div>
+
+    <!-- Quantum Scripts -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- Quantum WASM Pre-initialization -->
+    <script>
+        // Quantum preflight checks
+        (function() {
+            const quantumConfig = {
+                wasmSupported: typeof WebAssembly === 'object',
+                workerSupported: typeof Worker === 'function',
+                cryptoSupported: typeof crypto === 'object' && crypto.subtle,
+                threads: ['quantum', 'ai', 'blockchain', 'spatial']
+            };
+
+            // Store for main thread
+            window.quantumPreflight = quantumConfig;
+            
+            // Detect quantum computing capabilities
+            if (!quantumConfig.wasmSupported) {
+                console.warn('Quantum Warning: WebAssembly not supported - falling back to classical simulation');
+            }
+            
+            // Initialize quantum theme
+            const theme = localStorage.getItem('quantum-theme') || 'entangled';
+            document.documentElement.setAttribute('data-quantum-theme', theme);
+        })();
+    </script>
+</body>
+</html>

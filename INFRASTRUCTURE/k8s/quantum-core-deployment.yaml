@@ -1,0 +1,167 @@
+# 4. quantum-core-deployment.yaml - Quantum Core Thread
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quantum-core
+  namespace: quantum-hotel
+  labels:
+    thread: quantum-core
+    quantum: "true"
+    component: orchestrator
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      thread: quantum-core
+  template:
+    metadata:
+      labels:
+        thread: quantum-core
+        quantum: "true"
+        monitoring: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9100"
+        prometheus.io/path: "/quantum-metrics"
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: thread
+                operator: In
+                values:
+                - quantum-core
+            topologyKey: "kubernetes.io/hostname"
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: quantum-hardware
+                operator: In
+                values:
+                - "true"
+              - key: gpu-type
+                operator: In
+                values:
+                - nvidia-a100
+                - nvidia-h100
+                - quantum-processor
+      containers:
+      - name: quantum-orchestrator
+        image: quantumregistry/quantum-orchestrator:v3.2.1
+        imagePullPolicy: Always
+        ports:
+        - name: quantum-api
+          containerPort: 8080
+          protocol: TCP
+        - name: quantum-metrics
+          containerPort: 9100
+          protocol: TCP
+        - name: entanglement-port
+          containerPort: 7777
+          protocol: TCP
+        env:
+        - name: QUANTUM_QUBITS
+          valueFrom:
+            configMapKeyRef:
+              name: quantum-core-config
+              key: quantum-threads.yml
+        - name: THREAD_CONNECTIONS
+          valueFrom:
+            configMapKeyRef:
+              name: quantum-core-config
+              key: thread-connections.yml
+        - name: QUANTUM_GATES_CONFIG
+          valueFrom:
+            configMapKeyRef:
+              name: quantum-core-config
+              key: quantum-gates-config.yml
+        - name: QKD_PRIVATE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: quantum-keys
+              key: qkd-private-key
+        resources:
+          requests:
+            memory: "16Gi"
+            cpu: "8"
+            nvidia.com/gpu: 2
+            hugepages-2Mi: "1Gi"
+          limits:
+            memory: "32Gi"
+            cpu: "16"
+            nvidia.com/gpu: 2
+            hugepages-2Mi: "2Gi"
+        volumeMounts:
+        - name: quantum-state-storage
+          mountPath: /var/quantum/states
+        - name: entanglement-pairs
+          mountPath: /var/quantum/entanglement
+        - name: shared-memory
+          mountPath: /dev/shm
+        livenessProbe:
+          httpGet:
+            path: /quantum/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /quantum/ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        startupProbe:
+          httpGet:
+            path: /quantum/startup
+            port: 8080
+          failureThreshold: 30
+          periodSeconds: 10
+      - name: quantum-simulator
+        image: quantumregistry/quantum-simulator:v2.1.0
+        imagePullPolicy: Always
+        ports:
+        - name: simulator-api
+          containerPort: 9090
+        resources:
+          requests:
+            memory: "8Gi"
+            cpu: "4"
+          limits:
+            memory: "16Gi"
+            cpu: "8"
+        volumeMounts:
+        - name: quantum-state-storage
+          mountPath: /simulator/states
+        securityContext:
+          capabilities:
+            add:
+            - IPC_LOCK
+      volumes:
+      - name: quantum-state-storage
+        persistentVolumeClaim:
+          claimName: quantum-state-pvc
+      - name: entanglement-pairs
+        emptyDir:
+          medium: Memory
+          sizeLimit: 4Gi
+      - name: shared-memory
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Gi
+      tolerations:
+      - key: "quantum-node"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+      - key: "gpu-node"
+        operator: "Exists"
+        effect: "NoSchedule"

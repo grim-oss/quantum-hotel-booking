@@ -1,0 +1,52 @@
+# 21. kustomization.yaml - All-in-one deployment
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: quantum-hotel
+
+resources:
+  - namespace.yaml
+  - configmaps.yaml
+  - secrets.yaml
+  - quantum-core-deployment.yaml
+  - quantum-core-service.yaml
+  - ai-thread-deployment.yaml
+  - ai-thread-service.yaml
+  - blockchain-thread-deployment.yaml
+  - blockchain-thread-service.yaml
+  - spatial-iot-thread-deployment.yaml
+  - spatial-iot-thread-service.yaml
+  - apps-thread-deployment.yaml
+  - apps-thread-service.yaml
+  - ingress.yaml
+  - horizontal-pod-autoscalers.yaml
+  - persistent-volumes.yaml
+  - service-accounts.yaml
+  - custom-metrics.yaml
+  - network-policies.yaml
+  - istio-virtualservices.yaml
+
+configMapGenerator:
+  - name: locales-config
+    files:
+      - locales/en.json
+      - locales/or.json
+      - locales/so.json
+      - locales/tr.json
+      - locales/am.json
+  - name: smart-contracts-config
+    files:
+      - contracts/HotelVerification.sol
+      - contracts/ExperienceNFT.sol
+      - contracts/QuantumToken.sol
+
+secretGenerator:
+  - name: quantum-hotel-tls
+    files:
+      - tls.crt
+      - tls.key
+    type: kubernetes.io/tls
+
+patchesStrategicMerge:
+  - patches/quantum-resources.yaml
+  - patches/ai-model-update.yaml
+  - patches/blockchain-gas.yaml

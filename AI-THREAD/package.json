@@ -1,0 +1,58 @@
+{
+  "name": "@ai/thread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./evai": {
+      "import": "./dist/personal-assistant/EvaAI.js",
+      "types": "./dist/personal-assistant/EvaAI.d.ts"
+    },
+    "./emotion": {
+      "import": "./dist/emotion-detection/index.js",
+      "types": "./dist/emotion-detection/index.d.ts"
+    }
+  },
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "build:prod": "tsc && ai-model-optimizer",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/**/*.{ts,tsx}",
+    "lint:fix": "eslint src/**/*.{ts,tsx} --fix",
+    "type-check": "tsc --noEmit",
+    "thread:init": "node scripts/init-ai-thread.js",
+    "thread:sync": "node scripts/sync-ai-thread.js",
+    "entangle": "node scripts/entangle-ai.js",
+    "collapse": "node scripts/collapse-ai.js",
+    "ai:validate": "ai-model-validator",
+    "model-check": "ai-model-checker",
+    "memory-check": "ai-memory-checker",
+    "clean": "rm -rf dist node_modules/.cache",
+    "reset": "node scripts/reset-ai-memory.js",
+    "optimize": "ai-bundle-optimizer",
+    "health": "node scripts/check-ai-health.js",
+    "train": "node scripts/train-ai-models.js",
+    "inference": "node scripts/run-ai-inference.js"
+  },
+  "dependencies": {
+    "@quantum/core": "workspace:*",
+    "@shared/types": "workspace:*",
+    "tensorflow": "^4.0.0",
+    "tensorflow-quantum": "^0.7.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@ai-dev/model-validator": "^1.0.0",
+    "@ai-dev/memory-checker": "^1.0.0",
+    "vitest": "^1.0.0"
+  }
+}

@@ -1,0 +1,82 @@
+// APPS-THREAD/customer-web/public/locales/am.json
+{
+  "meta": {
+    "language": "አማርኛ",
+    "region": "ኢትዮጵያ",
+    "encoding": "UTF-8",
+    "rtl": false
+  },
+  "quantum": {
+    "superposition": "አንድ ክፍል በተለያዩ ሁኔታዎች ውስጥ ይገኛል",
+    "entanglement": "በኳንተም የተገናኙ ሁኔታዎች",
+    "state": "ኳንተም ሁኔታ",
+    "circuit": "ኳንተም ወረዳ",
+    "measurement": "ኳንተም መለካት",
+    "quantumSearch": "ኳንተም ፍለጋ",
+    "parallelWorlds": "ትይዩ ዓለማት"
+  },
+  "ai": {
+    "eva": "ኢቫ AI",
+    "assistant": "AI ረዳት",
+    "personalized": "የግል ተጠቃሚ",
+    "emotion": "ስሜት",
+    "memory": "ማስታወሻ",
+    "wisdom": "ጥበብ",
+    "consciousness": "ግንዛቤ"
+  },
+  "hotel": {
+    "booking": "ሆቴል ማስያዝ",
+    "checkIn": "መግባት",
+    "checkOut": "መውጣት",
+    "room": "ክፍል",
+    "suite": "ስዊት",
+    "villa": "ቪላ",
+    "penthouse": "ፔንትሃውስ",
+    "quantumSuite": "ኳንተም ስዊት",
+    "entangledRoom": "በኳንተም የተገናኘ ክፍል"
+  },
+  "nft": {
+    "experience": "AI ተሞክሮ",
+    "mint": "NFT መፍጠር",
+    "collectible": "ሊቀላቀል የሚችል",
+    "provenance": "መነሻ",
+    "blockchain": "ብሎክቼን",
+    "quantumProof": "ኳንተም ማረጋገጫ"
+  },
+  "spatial": {
+    "ar": "ተጨማሪ እውነታ",
+    "vr": "ምናባዊ እውነታ",
+    "hologram": "ሆሎግራም",
+    "teleport": "ርቀት መጓጓዣ",
+    "dimension": "ልኬት"
+  },
+  "auth": {
+    "login": "ግባ",
+    "signup": "ተመዝገብ",
+    "quantumAuth": "ኳንተም ማረጋገጫ",
+    "biometric": "ስነ ልቦና",
+    "retina": "የዓይን ንባብ"
+  },
+  "common": {
+    "search": "ፈልግ",
+    "filter": "አጣራ",
+    "sort": "ደርድር",
+    "bookNow": "አሁን አስያዝ",
+    "cancel": "ሰርዝ",
+    "confirm": "አረጋግጥ",
+    "loading": "በመጫን ላይ...",
+    "error": "ስህተት ተከስቷል",
+    "success": "በተሳካ ሁኔታ ተጠናቋል"
+  },
+  "time": {
+    "quantumTime": "ኳንተም ጊዜ",
+    "superpositionTime": "በተለያዩ ጊዜያት ውስጥ ያለ",
+    "temporal": "የጊዜ"
+  },
+  "currency": {
+    "nakfa": "ናቕፋ",
+    "birr": "ብር",
+    "quantumToken": "ኳንተም ቶከን",
+    "nftCredit": "NFT ክሬዲት"
+  }
+}

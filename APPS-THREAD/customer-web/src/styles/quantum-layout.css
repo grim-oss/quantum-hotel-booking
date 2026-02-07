@@ -1,0 +1,223 @@
+/* APPS-THREAD/customer-web/src/styles/quantum-layout.css */
+/* Quantum Layout Animations */
+@keyframes quantum-entanglement {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 20; }
+}
+
+@keyframes quantum-pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes quantum-float-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+@keyframes quantum-rotate-3d {
+  from { transform: rotateY(0deg) rotateX(0deg); }
+  to { transform: rotateY(360deg) rotateX(360deg); }
+}
+
+@keyframes quantum-wave {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Quantum Layout Classes */
+.quantum-layout {
+  position: relative;
+  min-height: 100vh;
+  background: linear-gradient(135deg, 
+    rgba(15, 23, 42, 0.95) 0%,
+    rgba(30, 41, 59, 0.9) 50%,
+    rgba(15, 23, 42, 0.95) 100%
+  );
+}
+
+.quantum-layout::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.quantum-layout::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    linear-gradient(90deg, transparent 49%, rgba(255, 255, 255, 0.02) 50%, transparent 51%),
+    linear-gradient(transparent 49%, rgba(255, 255, 255, 0.02) 50%, transparent 51%);
+  background-size: 50px 50px;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+/* Quantum Sidebar */
+.quantum-sidebar {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.8) 0%,
+    rgba(15, 23, 42, 0.9) 100%
+  );
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 0 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.quantum-sidebar-item {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quantum-sidebar-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.quantum-sidebar-item:hover::before {
+  transform: translateX(100%);
+}
+
+/* Quantum Navbar */
+.quantum-navbar {
+  backdrop-filter: blur(20px) saturate(180%);
+  background: linear-gradient(
+    90deg,
+    rgba(15, 23, 42, 0.9) 0%,
+    rgba(30, 41, 59, 0.8) 50%,
+    rgba(15, 23, 42, 0.9) 100%
+  );
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.2),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.quantum-navbar-glow {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, 
+    transparent 0%,
+    rgba(99, 102, 241, 0.5) 50%,
+    transparent 100%
+  );
+  animation: quantum-wave 3s linear infinite;
+}
+
+/* Quantum Dashboard Grid */
+.quantum-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.quantum-grid-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.quantum-grid-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 40px rgba(99, 102, 241, 0.2);
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Quantum Mobile Optimizations */
+@media (max-width: 768px) {
+  .quantum-layout {
+    padding-bottom: 5rem; /* Space for bottom nav */
+  }
+  
+  .quantum-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .quantum-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .quantum-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .quantum-grid-item {
+    margin: 0.5rem;
+  }
+}
+
+/* Quantum Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .quantum-layout {
+    background: linear-gradient(135deg, 
+      rgba(3, 7, 18, 0.95) 0%,
+      rgba(15, 23, 42, 0.9) 50%,
+      rgba(3, 7, 18, 0.95) 100%
+    );
+  }
+  
+  .quantum-sidebar {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.9) 0%,
+      rgba(3, 7, 18, 0.95) 100%
+    );
+  }
+}
+
+/* Quantum Print Styles */
+@media print {
+  .quantum-layout::before,
+  .quantum-layout::after,
+  .quantum-navbar-glow,
+  .quantum-sidebar-item::before {
+    display: none;
+  }
+  
+  .quantum-navbar,
+  .quantum-sidebar {
+    background: white;
+    border: 1px solid #ddd;
+    box-shadow: none;
+  }
+}
+
+/* Quantum Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .quantum-layout::before,
+  .quantum-layout::after,
+  .quantum-sidebar-item::before,
+  .quantum-navbar-glow {
+    animation: none;
+  }
+  
+  .quantum-grid-item:hover {
+    transform: none;
+  }
+}

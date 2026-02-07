@@ -1,0 +1,339 @@
+name: Quantum CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main, develop, quantum/*, ai/* ]
+  pull_request:
+    branches: [ main, develop ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8'
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+  QUANTUM_API_KEY: ${{ secrets.QUANTUM_API_KEY }}
+  BLOCKCHAIN_RPC: ${{ secrets.BLOCKCHAIN_RPC_URL }}
+
+jobs:
+  quantum-thread-check:
+    name: 🔮 Quantum Thread Validation
+    runs-on: quantum-ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        thread: ['quantum-core', 'ai-thread', 'blockchain-thread', 'spatial-thread']
+    
+    steps:
+    - name: Checkout Quantum Code
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 2
+        submodules: recursive
+    
+    - name: Setup Quantum Runtime
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'pnpm'
+    
+    - name: Install pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: ${{ env.PNPM_VERSION }}
+    
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
+    
+    - name: Quantum Circuit Validation
+      run: |
+        cd core-modules/quantum
+        pnpm test:circuits --thread=${{ matrix.thread }}
+      env:
+        QUANTUM_SIMULATOR: 'qiskit'
+    
+    - name: Entanglement Test
+      if: matrix.thread == 'quantum-core'
+      run: |
+        cd quantum-core-thread
+        pnpm test:entanglement
+      env:
+        QUANTUM_BACKEND: 'statevector_simulator'
+    
+    - name: Upload Quantum Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: quantum-artifacts-${{ matrix.thread }}
+        path: |
+          quantum-core-thread/dist
+          core-modules/quantum/wasm
+        retention-days: 7
+
+  ai-thread-training:
+    name: 🧠 AI Thread Training & Validation
+    runs-on: ai-ubuntu-latest
+    needs: quantum-thread-check
+    timeout-minutes: 45
+    
+    steps:
+    - name: Download Quantum Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: quantum-artifacts-quantum-core
+        path: quantum-core-thread/dist
+    
+    - name: Setup AI Environment
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Install AI Dependencies
+      run: |
+        pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+        pip install transformers datasets sentencepiece
+        cd ai-thread
+        pnpm install --frozen-lockfile
+    
+    - name: Train Quantum Neural Network
+      run: |
+        cd core-modules/ai-agents
+        python -m quantum_nn.train \
+          --epochs 50 \
+          --batch-size 32 \
+          --quantum-layers 4 \
+          --entanglement full
+    
+    - name: Validate AI Models
+      run: |
+        cd ai-thread
+        pnpm test:ai --coverage
+        pnpm run generate:types
+    
+    - name: Upload AI Models
+      uses: actions/upload-artifact@v4
+      with:
+        name: trained-ai-models
+        path: |
+          ai-thread/models/*
+          core-modules/ai-agents/checkpoints
+        retention-days: 14
+        compression-level: 9
+
+  blockchain-smart-contract:
+    name: ⛓️ Smart Contract Deployment
+    runs-on: ubuntu-latest
+    needs: [quantum-thread-check, ai-thread-training]
+    timeout-minutes: 25
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Setup Foundry
+      uses: foundry-rs/foundry-toolchain@v1
+      with:
+        version: nightly
+    
+    - name: Compile Quantum Smart Contracts
+      run: |
+        cd core-modules/blockchain/smart-contracts
+        forge build --sizes --via-ir
+        forge test --match-contract "Quantum" -vvv
+    
+    - name: Deploy to Testnet
+      if: github.ref == 'refs/heads/develop'
+      run: |
+        cd core-modules/blockchain
+        forge script script/Deploy.s.sol:DeployScript \
+          --rpc-url ${{ env.BLOCKCHAIN_RPC }} \
+          --private-key ${{ secrets.DEPLOYER_PRIVATE_KEY }} \
+          --broadcast \
+          --verify \
+          --verifier etherscan \
+          --verifier-url https://api-sepolia.etherscan.io/api \
+          --etherscan-api-key ${{ secrets.ETHERSCAN_API_KEY }}
+      env:
+        ENABLE_QUANTUM_PROOF: 'true'
+    
+    - name: Generate Contract Verification
+      run: |
+        cd core-modules/blockchain
+        pnpm generate:verification
+    
+    - name: Upload Contract Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: smart-contract-artifacts
+        path: |
+          core-modules/blockchain/out/
+          core-modules/blockchain/ignition/deployments/
+        retention-days: 30
+
+  build-and-test:
+    name: 🏗️ Build & Test All Threads
+    runs-on: ubuntu-latest
+    needs: [quantum-thread-check, ai-thread-training, blockchain-smart-contract]
+    timeout-minutes: 40
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+    
+    - name: Download All Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        path: artifacts/
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'pnpm'
+    
+    - name: Install pnpm
+      uses: pnpm/action-setup@v2
+      with:
+        version: ${{ env.PNPM_VERSION }}
+    
+    - name: Install Dependencies
+      run: pnpm install --frozen-lockfile
+    
+    - name: Build Quantum Threads
+      run: |
+        pnpm build --filter=quantum-sdk...
+        pnpm build --filter=ai-toolkit...
+        pnpm build --filter=blockchain-wallet...
+    
+    - name: Run Quantum Tests
+      run: |
+        pnpm test --parallel --coverage
+        pnpm test:integration --thread=all
+    
+    - name: Run E2E Tests
+      run: |
+        cd apps/customer-web
+        pnpm test:e2e --headed
+    
+    - name: Build All Apps
+      run: pnpm turbo build
+    
+    - name: Upload Build Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-artifacts
+        path: |
+          apps/**/dist
+          shared-packages/**/dist
+        retention-days: 30
+        compression-level: 9
+
+  deploy-staging:
+    name: 🚀 Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    if: github.ref == 'refs/heads/develop'
+    environment: staging
+    timeout-minutes: 20
+    
+    steps:
+    - name: Download Build Artifacts
+      uses: actions/download-artifact@v4
+      with:
+        name: build-artifacts
+        path: dist/
+    
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: us-east-1
+    
+    - name: Login to AWS ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+    
+    - name: Build and Push Docker Images
+      env:
+        REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+        REPOSITORY: evia-hotel-booking
+        IMAGE_TAG: staging-${{ github.sha }}
+      run: |
+        docker build -t $REGISTRY/$REPOSITORY:quantum-$IMAGE_TAG -f Dockerfile.quantum .
+        docker build -t $REGISTRY/$REPOSITORY:ai-$IMAGE_TAG -f Dockerfile.ai .
+        docker build -t $REGISTRY/$REPOSITORY:app-$IMAGE_TAG -f Dockerfile.app .
+        
+        docker push $REGISTRY/$REPOSITORY:quantum-$IMAGE_TAG
+        docker push $REGISTRY/$REPOSITORY:ai-$IMAGE_TAG
+        docker push $REGISTRY/$REPOSITORY:app-$IMAGE_TAG
+    
+    - name: Deploy to ECS
+      run: |
+        cd infrastructure-as-code/terraform
+        terraform init
+        terraform apply -auto-approve \
+          -var="environment=staging" \
+          -var="image_tag=$IMAGE_TAG"
+    
+    - name: Run Quantum Health Check
+      run: |
+        curl -X POST https://staging.evia-hotel.com/api/quantum/health \
+          -H "Content-Type: application/json" \
+          -d '{"threads":["quantum","ai","blockchain"]}'
+    
+    - name: Notify Staging Deployment
+      uses: 8398a7/action-slack@v3
+      with:
+        channel: '#deployments'
+        status: ${{ job.status }}
+        fields: job,message,commit,author,action,eventName,ref,workflow
+      env:
+        SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+  performance-test:
+    name: ⚡ Performance & Load Testing
+    runs-on: performance-ubuntu-latest
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/develop'
+    timeout-minutes: 30
+    
+    steps:
+    - name: Run Quantum Load Test
+      run: |
+        cd tests/
+        k6 run quantum-load-test.js \
+          --vus 1000 \
+          --duration 5m \
+          --out cloud \
+          --tag environment=staging
+    
+    - name: Run AI Inference Benchmark
+      run: |
+        cd ai-thread
+        pnpm benchmark:inference \
+          --requests 10000 \
+          --concurrent 100 \
+          --quantum-enhanced
+    
+    - name: Run Blockchain Transaction Test
+      run: |
+        cd core-modules/blockchain
+        forge test --gas-report \
+          --match-test "testStress"
+    
+    - name: Generate Performance Report
+      uses: mikepenz/action-junit-report@v4
+      with:
+        report_paths: '**/test-results/**/*.xml'
+    
+    - name: Upload Performance Report
+      uses: actions/upload-artifact@v4
+      with:
+        name: performance-reports
+        path: |
+          test-results/**/*.xml
+          benchmark-results/**/*.json
+        retention-days: 90

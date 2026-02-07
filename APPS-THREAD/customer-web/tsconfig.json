@@ -1,0 +1,68 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    
+    /* Path Aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@components/*": ["./src/components/*"],
+      "@hooks/*": ["./src/hooks/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@stores/*": ["./src/stores/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@pages/*": ["./src/pages/*"],
+      
+      /* Thread Aliases */
+      "@quantum-thread/*": ["../../quantum-core-thread/src/*"],
+      "@ai-thread/*": ["../../ai-thread/src/*"],
+      "@blockchain-thread/*": ["../../blockchain-thread/src/*"],
+      "@spatial-iot-thread/*": ["../../spatial-iot-thread/src/*"],
+      "@thread-orchestration/*": ["../../thread-orchestration/src/*"],
+      "@shared/*": ["../../shared/*"]
+    },
+    
+    /* Quantum Types */
+    "types": [
+      "vite/client",
+      "node",
+      "react",
+      "react-dom",
+      "@types/three",
+      "@types/web-bluetooth",
+      "@types/webrtc"
+    ]
+  },
+  "include": [
+    "src",
+    "*.ts",
+    "*.tsx",
+    "../../shared/types/**/*",
+    "../../quantum-core-thread/src/types/**/*"
+  ],
+  "references": [
+    { "path": "../../quantum-core-thread" },
+    { "path": "../../ai-thread" },
+    { "path": "../../blockchain-thread" },
+    { "path": "../../spatial-iot-thread" },
+    { "path": "../../thread-orchestration" }
+  ]
+}

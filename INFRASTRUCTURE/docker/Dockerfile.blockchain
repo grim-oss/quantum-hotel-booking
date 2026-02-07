@@ -1,0 +1,82 @@
+# Dockerfile.blockchain
+# =====================
+FROM ethereum/client-go:v1.12.0 as geth-base
+
+FROM node:20-alpine as builder
+
+# Install blockchain dependencies
+RUN apk add --no-cache \
+    python3 \
+    py3-pip \
+    build-base \
+    git \
+    curl \
+    openssl \
+    && pip3 install web3 \
+    && pip3 install solc-select
+
+WORKDIR /app
+
+# Copy dependencies
+COPY blockchain-thread/package*.json ./
+COPY blockchain-thread/tsconfig.json ./
+
+# Install dependencies
+RUN npm install -g pnpm hardhat
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY blockchain-thread .
+
+# Build smart contracts
+RUN pnpm hardhat compile
+
+# Build TypeScript
+RUN pnpm run build
+
+# Production stage
+FROM alpine:3.18
+
+# Install runtime dependencies
+RUN apk add --no-cache \
+    nodejs \
+    npm \
+    python3 \
+    curl \
+    jq \
+    bash \
+    openssl
+
+WORKDIR /app
+
+# Copy from geth-base
+COPY --from=geth-base /usr/local/bin/geth /usr/local/bin/
+
+# Copy built application
+COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/package.json .
+COPY --from=builder /app/artifacts ./artifacts
+COPY --from=builder /app/cache ./cache
+
+# Copy blockchain configuration
+COPY infrastructure/docker/blockchain-config ./config
+
+# Create blockchain user
+RUN addgroup -g 1001 -S blockchain && \
+    adduser -S blockchain -u 1001
+
+USER blockchain
+
+# Create data directory
+RUN mkdir -p /app/data
+
+# Expose ports
+EXPOSE 8545 8546 30303 30303/udp
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=30s --retries=3 \
+    CMD curl -f http://localhost:8545 || exit 1
+
+# Start blockchain node
+CMD ["sh", "-c", "geth --config /app/config/geth.toml & node dist/index.js"]

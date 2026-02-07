@@ -1,0 +1,33 @@
+# 13. apps-thread-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: apps-thread-service
+  namespace: quantum-hotel
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "alb"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: "arn:aws:acm:us-east-1:123456789012:certificate/quantum-hotel"
+    service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443"
+spec:
+  selector:
+    thread: apps
+  ports:
+  - name: http
+    port: 80
+    targetPort: 80
+    protocol: TCP
+  - name: https
+    port: 443
+    targetPort: 443
+    protocol: TCP
+  - name: admin-api
+    port: 8086
+    targetPort: 8086
+    protocol: TCP
+  - name: web-metrics
+    port: 9500
+    targetPort: 9500
+    protocol: TCP
+  type: LoadBalancer
+  loadBalancerIP: 10.0.200.200
+  externalTrafficPolicy: Cluster

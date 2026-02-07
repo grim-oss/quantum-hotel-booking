@@ -1,0 +1,430 @@
+# docker-compose.yml
+# ==================
+version: '3.8'
+
+x-quantum-common: &quantum-common
+  networks:
+    - quantum-net
+    - ai-net
+    - blockchain-net
+  restart: unless-stopped
+  stop_grace_period: 30s
+  logging:
+    driver: "json-file"
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+x-ai-common: &ai-common
+  networks:
+    - ai-net
+    - quantum-net
+  deploy:
+    resources:
+      limits:
+        cpus: '4'
+        memory: 8G
+      reservations:
+        cpus: '2'
+        memory: 4G
+
+x-blockchain-common: &blockchain-common
+  networks:
+    - blockchain-net
+    - quantum-net
+  volumes:
+    - blockchain-data:/var/lib/blockchain
+  cap_add:
+    - NET_ADMIN
+
+services:
+  # QUANTUM CORE THREAD - Main quantum orchestration
+  quantum-core-1:
+    <<: *quantum-common
+    build:
+      context: ../quantum-core-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.quantum
+    container_name: quantum-core-1
+    ports:
+      - "9100:9100"  # Quantum API
+      - "9101:9101"  # Quantum WebSocket
+    environment:
+      - NODE_ENV=production
+      - QUANTUM_NODES=${QUANTUM_NODES:-3}
+      - QUANTUM_MEMORY=8G
+      - QUANTUM_ENTANGLEMENT=true
+      - POST_QUANTUM_DB_URL=postgresql://quantum:${POST_QUANTUM_DB_PASSWORD}@post-quantum-db:5432/quantum_hotel
+    volumes:
+      - quantum-data-1:/app/data
+      - ./quantum-config:/app/config
+      - /dev/shm:/dev/shm  # Shared memory for quantum operations
+    shm_size: '2gb'
+    command: ["node", "--max-old-space-size=8192", "dist/index.js", "--quantum-mode", "entangled"]
+
+  quantum-core-2:
+    <<: *quantum-common
+    build:
+      context: ../quantum-core-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.quantum
+    container_name: quantum-core-2
+    ports:
+      - "9200:9200"
+    environment:
+      - NODE_ENV=production
+      - QUANTUM_NODES=${QUANTUM_NODES:-3}
+      - QUANTUM_REPLICA_OF=quantum-core-1:9100
+      - QUANTUM_ENTANGLEMENT=true
+    volumes:
+      - quantum-data-2:/app/data
+      - ./quantum-config:/app/config
+      - /dev/shm:/dev/shm
+    shm_size: '2gb'
+    depends_on:
+      - quantum-core-1
+
+  # AI THREAD - Intelligent quantum-enhanced AI
+  ai-eva:
+    <<: *ai-common
+    build:
+      context: ../ai-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.ai
+    container_name: ai-eva-primary
+    ports:
+      - "8100:8100"  # AI API
+      - "8101:8101"  # AI WebSocket for real-time
+    environment:
+      - AI_MODEL=${AI_MODEL_VERSION:-quantum-2.0}
+      - QUANTUM_CORE_URL=quantum-core-1:9100
+      - MAX_MEMORY=16GB
+      - GPU_ENABLED=true
+      - CUDA_VISIBLE_DEVICES=0
+      - TENSORFLOW_QUANTUM=true
+    volumes:
+      - ai-models:/app/models
+      - ai-training-data:/app/training-data
+      - ./ai-config:/app/config
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 16G
+          gpus: '1'
+        reservations:
+          cpus: '4'
+          memory: 8G
+          gpus: '1'
+    runtime: nvidia  # Requires NVIDIA Container Toolkit
+
+  ai-emotion:
+    <<: *ai-common
+    build:
+      context: ../ai-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.ai
+    container_name: ai-emotion-detector
+    ports:
+      - "8102:8102"
+    environment:
+      - AI_MODEL=emotion-quantum-v1.5
+      - QUANTUM_CORE_URL=quantum-core-1:9100
+      - CAMERA_FEED_ENABLED=true
+    volumes:
+      - ai-models:/app/models
+      - ./emotion-config:/app/config
+    command: ["node", "dist/emotion-detector.js"]
+
+  # BLOCKCHAIN THREAD - Quantum-safe blockchain
+  blockchain-node-1:
+    <<: *blockchain-common
+    build:
+      context: ../blockchain-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.blockchain
+    container_name: blockchain-node-1
+    ports:
+      - "8545:8545"  # JSON-RPC
+      - "8546:8546"  # WebSocket
+      - "30303:30303"  # P2P
+      - "30303:30303/udp"
+    environment:
+      - NETWORK_ID=137
+      - NETWORK_NAME=${BLOCKCHAIN_NETWORK:-polygon}
+      - QUANTUM_SAFE=true
+      - POST_QUANTUM_CRYPTO=true
+      - MINER_ENABLED=true
+      - SYNC_MODE=full
+    volumes:
+      - blockchain-data-1:/root/.ethereum
+      - ./blockchain-config:/app/config
+      - ./smart-contracts:/app/contracts
+    command: ["geth", "--config", "/app/config/geth.toml"]
+
+  blockchain-verifier:
+    <<: *blockchain-common
+    build:
+      context: ../blockchain-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.blockchain
+    container_name: blockchain-verifier
+    ports:
+      - "8547:8547"
+    environment:
+      - NETWORK_ID=137
+      - VERIFIER_MODE=true
+      - QUANTUM_PROOFS=true
+    volumes:
+      - blockchain-data-2:/root/.ethereum
+      - ./verifier-config:/app/config
+    depends_on:
+      - blockchain-node-1
+
+  # SPATIAL IOT THREAD - AR/VR and IoT devices
+  spatial-server:
+    build:
+      context: ../spatial-iot-thread
+      dockerfile: ../infrastructure/docker/Dockerfile.spatial-iot
+    container_name: spatial-server
+    ports:
+      - "7200:7200"  # Spatial API
+      - "7201:7201"  # WebRTC for AR/VR
+      - "7202:7202"  # IoT Device WebSocket
+    networks:
+      - spatial-net
+      - quantum-net
+    environment:
+      - IOT_NODES=${SPATIAL_IOT_NODES:-5}
+      - AR_ENABLED=true
+      - VR_ENABLED=true
+      - QUANTUM_PHYSICS=true
+      - IOT_PROTOCOL=mqtt+quantum
+    volumes:
+      - spatial-data:/app/data
+      - ./spatial-config:/app/config
+      - /dev/dri:/dev/dri  # GPU access for AR/VR
+    devices:
+      - /dev/dri:/dev/dri
+    privileged: true  # Required for GPU access
+
+  # APPS THREAD - Customer Web Application
+  customer-web:
+    build:
+      context: ../apps-thread/customer-web
+      dockerfile: ../infrastructure/docker/Dockerfile.apps
+    container_name: customer-web
+    ports:
+      - "3000:3000"  # Frontend
+      - "3001:3001"  # API Gateway
+    networks:
+      - apps-net
+      - quantum-net
+      - ai-net
+      - blockchain-net
+    environment:
+      - NODE_ENV=production
+      - QUANTUM_API_URL=http://quantum-core-1:9100
+      - AI_API_URL=http://ai-eva:8100
+      - BLOCKCHAIN_RPC_URL=http://blockchain-node-1:8545
+      - SPATIAL_API_URL=http://spatial-server:7200
+    volumes:
+      - ./apps-config:/app/config
+      - ./locales:/app/public/locales
+    depends_on:
+      - quantum-core-1
+      - ai-eva
+      - blockchain-node-1
+      - spatial-server
+
+  # Admin Dashboard
+  admin-dashboard:
+    build:
+      context: ../apps-thread/admin-dashboard
+      dockerfile: ../infrastructure/docker/Dockerfile.apps
+    container_name: admin-dashboard
+    ports:
+      - "4000:4000"
+    networks:
+      - apps-net
+      - admin-net
+    environment:
+      - ADMIN_MODE=true
+      - ALL_THREADS_MONITOR=true
+    volumes:
+      - ./admin-config:/app/config
+
+  # QUANTUM SIMULATOR - For quantum circuit simulations
+  quantum-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.quantum-simulator
+    container_name: quantum-simulator
+    ports:
+      - "9500:9500"  # Simulator API
+      - "9501:9501"  # WebSocket for real-time sim
+    networks:
+      - quantum-net
+    environment:
+      - SIMULATOR_TYPE=ibmq_qasm_simulator
+      - MAX_QUBITS=2048
+      - QUANTUM_MEMORY=16GB
+    volumes:
+      - quantum-sim-data:/app/simulations
+      - ./simulator-config:/app/config
+    deploy:
+      resources:
+        limits:
+          cpus: '16'
+          memory: 32G
+        reservations:
+          cpus: '8'
+          memory: 16G
+
+  # POST-QUANTUM DATABASE
+  post-quantum-db:
+    build:
+      context: .
+      dockerfile: Dockerfile.post-quantum-db
+    container_name: post-quantum-db
+    ports:
+      - "5432:5432"
+    networks:
+      - quantum-net
+      - db-net
+    environment:
+      - POSTGRES_USER=quantum
+      - POSTGRES_PASSWORD=${POST_QUANTUM_DB_PASSWORD}
+      - POSTGRES_DB=quantum_hotel
+      - POSTGRES_QUANTUM_EXTENSIONS=true
+    volumes:
+      - post-quantum-data:/var/lib/postgresql/data
+      - ./db-init:/docker-entrypoint-initdb.d
+    command: ["postgres", "-c", "shared_preload_libraries=quantumlib"]
+
+  # QUANTUM CACHE - Quantum-enhanced caching
+  quantum-cache:
+    build:
+      context: .
+      dockerfile: Dockerfile.quantum-cache
+    container_name: quantum-cache
+    ports:
+      - "6379:6379"  # Redis-compatible
+      - "6380:6380"  # Quantum cache API
+    networks:
+      - quantum-net
+      - cache-net
+    environment:
+      - CACHE_SIZE=${QUANTUM_CACHE_SIZE:-10GB}
+      - QUANTUM_COMPRESSION=true
+      - ENTANGLEMENT_CACHE=true
+    volumes:
+      - quantum-cache-data:/data
+    command: ["redis-server", "--appendonly", "yes", "--quantum-mode", "on"]
+
+  # MESSAGE QUEUE - For thread communication
+  quantum-message-bus:
+    image: rabbitmq:3.11-management
+    container_name: quantum-message-bus
+    ports:
+      - "5672:5672"  # AMQP
+      - "15672:15672"  # Management UI
+    networks:
+      - quantum-net
+      - message-net
+    environment:
+      - RABBITMQ_DEFAULT_USER=quantum
+      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASSWORD}
+    volumes:
+      - message-bus-data:/var/lib/rabbitmq
+
+  # MONITORING & OBSERVABILITY
+  quantum-monitor:
+    image: grafana/grafana:9.5.0
+    container_name: quantum-monitor
+    ports:
+      - "3002:3000"
+    networks:
+      - monitor-net
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/dashboards:/etc/grafana/provisioning/dashboards
+
+  quantum-prometheus:
+    image: prom/prometheus:v2.44.0
+    container_name: quantum-prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - monitor-net
+    volumes:
+      - prometheus-data:/prometheus
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+
+  # LOAD BALANCER for Quantum Core
+  quantum-lb:
+    image: nginx:1.23-alpine
+    container_name: quantum-load-balancer
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - quantum-net
+      - lb-net
+    volumes:
+      - ./nginx/quantum.conf:/etc/nginx/conf.d/default.conf
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - quantum-core-1
+      - quantum-core-2
+
+networks:
+  quantum-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/24
+  ai-net:
+    driver: bridge
+  blockchain-net:
+    driver: bridge
+  spatial-net:
+    driver: bridge
+  apps-net:
+    driver: bridge
+  admin-net:
+    driver: bridge
+  db-net:
+    driver: bridge
+  cache-net:
+    driver: bridge
+  message-net:
+    driver: bridge
+  monitor-net:
+    driver: bridge
+  lb-net:
+    driver: bridge
+
+volumes:
+  quantum-data-1:
+    driver: local
+  quantum-data-2:
+    driver: local
+  ai-models:
+    driver: local
+  ai-training-data:
+    driver: local
+  blockchain-data-1:
+    driver: local
+  blockchain-data-2:
+    driver: local
+  spatial-data:
+    driver: local
+  quantum-sim-data:
+    driver: local
+  post-quantum-data:
+    driver: local
+  quantum-cache-data:
+    driver: local
+  message-bus-data:
+    driver: local
+  grafana-data:
+    driver: local
+  prometheus-data:
+    driver: local

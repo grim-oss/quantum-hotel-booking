@@ -1,0 +1,44 @@
+# Dockerfile.quantum-cache
+# ========================
+FROM redis:7-alpine as builder
+
+# Install quantum cache dependencies
+RUN apk add --no-cache \
+    git \
+    build-base \
+    cmake \
+    python3 \
+    py3-pip \
+    && pip3 install qiskit
+
+# Clone quantum cache extension
+RUN git clone https://github.com/quantum-cache/redis-quantum.git /tmp/quantum-cache
+
+WORKDIR /tmp/quantum-cache
+
+# Build quantum cache module
+RUN make
+
+# Production stage
+FROM redis:7-alpine
+
+# Copy quantum cache module
+COPY --from=builder /tmp/quantum-cache/quantum.so /usr/lib/redis/modules/
+
+# Copy configuration
+COPY infrastructure/docker/redis-quantum.conf /usr/local/etc/redis/redis.conf
+
+# Create cache user
+RUN addgroup -S quantum-cache && adduser -S quantum-cache -G quantum-cache
+
+USER quantum-cache
+
+# Expose ports
+EXPOSE 6379 6380
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD redis-cli ping | grep -q PONG || exit 1
+
+# Start Redis with quantum cache
+CMD ["redis-server", "/usr/local/etc/redis/redis.conf", "--loadmodule", "/usr/lib/redis/modules/quantum.so"]

@@ -1,0 +1,9 @@
+# 1. namespace.yaml - Isolated namespace for quantum system
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: quantum-hotel
+  labels:
+    system: quantum-booking
+    tier: production
+    quantum: "true"

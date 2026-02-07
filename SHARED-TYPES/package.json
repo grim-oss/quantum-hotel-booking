@@ -1,0 +1,19 @@
+{
+  "name": "evia-ultimate-hotel-booking",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "QUANTUM-CORE-THREAD",
+    "AI-THREAD",
+    "BLOCKCHAIN-THREAD",
+    "SPATIAL-THREAD",
+    "SHARED-TYPES",
+    "APPS-THREAD/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --parallel"
+  },
+  "devDependencies": {
+    "turbo": "latest"
+  }
+}

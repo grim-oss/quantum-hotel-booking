@@ -1,0 +1,85 @@
+# .github/workflows/deploy-quantum.yml
+name: 🚀 Deploy Quantum Hotel Booking System
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  quantum-deployment:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        thread: [quantum, ai, blockchain, spatial-iot, apps]
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: 🐳 Set up Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    
+    - name: 🔐 Log in to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKER_USERNAME }}
+        password: ${{ secrets.DOCKER_PASSWORD }}
+    
+    - name: 📦 Build Thread Image - ${{ matrix.thread }}
+      run: |
+        cd ${{ matrix.thread }}-THREAD
+        docker build -t ${{ secrets.DOCKER_USERNAME }}/quantum-${{ matrix.thread }}:${{ github.sha }} .
+        docker push ${{ secrets.DOCKER_USERNAME }}/quantum-${{ matrix.thread }}:${{ github.sha }}
+    
+    - name: 🛠️ Setup Kubernetes
+      uses: azure/setup-kubectl@v3
+      with:
+        version: 'latest'
+    
+    - name: 🔐 Configure Kubernetes
+      run: |
+        mkdir -p $HOME/.kube
+        echo "${{ secrets.KUBE_CONFIG }}" > $HOME/.kube/config
+        kubectl config set-context --current --namespace=quantum-hotel
+    
+    - name: 🚀 Deploy to Kubernetes
+      run: |
+        cd INFRASTRUCTURE/k8s/
+        
+        # Update image tags in deployments
+        for thread in quantum ai blockchain spatial-iot apps; do
+          kubectl set image deployment/$thread-thread \
+            *=${{ secrets.DOCKER_USERNAME }}/quantum-$thread:${{ github.sha }} \
+            -n quantum-hotel
+        done
+        
+        # Apply all configurations
+        kubectl apply -k .
+        
+        # Wait for rollout
+        kubectl rollout status deployment/quantum-core -n quantum-hotel --timeout=300s
+        kubectl rollout status deployment/ai-thread -n quantum-hotel --timeout=300s
+        kubectl rollout status deployment/blockchain-thread -n quantum-hotel --timeout=300s
+        kubectl rollout status deployment/spatial-iot-thread -n quantum-hotel --timeout=300s
+        kubectl rollout status deployment/apps-thread -n quantum-hotel --timeout=300s
+    
+    - name: ✅ Verify Deployment
+      run: |
+        echo "🔍 Checking thread deployments..."
+        kubectl get pods -n quantum-hotel
+        
+        echo "🌐 Checking services..."
+        kubectl get svc -n quantum-hotel
+        
+        echo "🔗 Checking ingress..."
+        kubectl get ingress -n quantum-hotel
+        
+        echo "📈 Checking HPA..."
+        kubectl get hpa -n quantum-hotel
+    
+    - name: 📊 Deployment Status
+      if: always()
+      run: |
+        echo "=== QUANTUM HOTEL DEPLOYMENT STATUS ==="
+        kubectl get all -n quantum-hotel

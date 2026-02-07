@@ -1,0 +1,112 @@
+
+  @echo {
+  @echo   "name": "evia-customer-web",
+  @echo   "version": "1.0.0",
+  @echo   "private": true,
+  @echo   "type": "module",
+  @echo   "scripts": {
+  @echo     "dev": "vite",
+  @echo     "build": "vite build",
+  @echo     "preview": "vite preview"
+  @echo   },
+  @echo   "dependencies": {
+  @echo     "react": "^18.2.0",
+  @echo     "react-dom": "^18.2.0",
+  @echo     "framer-motion": "^10.16.0"
+  @echo   },
+  @echo   "devDependencies": {
+  @echo     "@types/react": "^18.2.0",
+  @echo     "@types/react-dom": "^18.2.0",
+  @echo     "@vitejs/plugin-react": "^4.0.0",
+  @echo     "autoprefixer": "^10.4.0",
+  @echo     "postcss": "^8.4.0",
+  @echo     "tailwindcss": "^3.0.0",
+  @echo     "typescript": "^5.0.0",
+  @echo     "vite": "^5.0.0"
+  @echo   }
+  @echo } > package.json
+)
+
+@echo import { defineConfig } from 'vite'
+@echo import react from '@vitejs/plugin-react'
+@echo 
+@echo // https://vitejs.dev/config/
+@echo export default defineConfig({
+@echo   plugins: [react()],
+@echo   server: {
+@echo     port: 5173,
+@echo     host: true
+@echo   }
+@echo }) 
+
+@echo <!DOCTYPE html>
+@echo <html lang="en">
+@echo   <head>
+@echo     <meta charset="UTF-8" />
+@echo     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+@echo     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+@echo     <title>EVIA Quantum Hotel</title>
+@echo   </head>
+@echo   <body>
+@echo     <div id="root"></div>
+@echo     <script type="module" src="/src/main.tsx"></script>
+@echo   </body>
+@echo </html> > index.html
+
+
+mkdir src 2>nul
+
+
+@echo import React from 'react'
+@echo import ReactDOM from 'react-dom/client'
+@echo import App from './App.tsx'
+@echo 
+@echo ReactDOM.createRoot(document.getElementById('root')!).render(
+@echo   <React.StrictMode>
+@echo     <App />
+@echo   </React.StrictMode>,
+@echo ) > src\main.tsx
+
+@echo import React from 'react'
+@echo 
+@echo function App() {
+@echo   return (
+@echo     <div style={{
+@echo       minHeight: '100vh',
+@echo       background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+@echo       color: 'white',
+@echo       display: 'flex',
+@echo       alignItems: 'center',
+@echo       justifyContent: 'center',
+@echo       fontFamily: 'Arial, sans-serif'
+@echo     }}>
+@echo       <div style={{ textAlign: 'center' }}>
+@echo         <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚛️</h1>
+@echo         <h1 style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>EVIA Quantum Hotel Booking</h1>
+@echo         <p style={{ fontSize: '1.2rem', opacity: 0.8 }}>
+@echo           Quantum hotel booking system is starting...
+@echo         </p>
+@echo         <div style={{ marginTop: '2rem' }}>
+@echo           <div style={{
+@echo             width: '50px',
+@echo             height: '50px',
+@echo             border: '3px solid transparent',
+@echo             borderTopColor: 'white',
+@echo             borderRadius: '50%',
+@echo             animation: 'spin 1s linear infinite',
+@echo             margin: '0 auto'
+@echo           }}></div>
+@echo         </div>
+@echo       </div>
+@echo       <style>{`
+@echo         @keyframes spin {
+@echo           to { transform: rotate(360deg); }
+@echo         }
+@echo       `}</style>
+@echo     </div>
+@echo   )
+@echo }
+@echo 
+@echo export default App > src\App.tsx
+
+echo "✅ Setup complete! Run: npm run dev"

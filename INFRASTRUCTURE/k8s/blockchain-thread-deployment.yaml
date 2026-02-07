@@ -1,0 +1,112 @@
+# 8. blockchain-thread-deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blockchain-thread
+  namespace: quantum-hotel
+  labels:
+    thread: blockchain
+    component: decentralized-trust
+    quantum-safe: "true"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      thread: blockchain
+  template:
+    metadata:
+      labels:
+        thread: blockchain
+        quantum-safe: "true"
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9300"
+    spec:
+      serviceAccountName: blockchain-service-account
+      containers:
+      - name: blockchain-node
+        image: quantumregistry/quantum-blockchain-node:v3.0.0
+        ports:
+        - name: blockchain-api
+          containerPort: 8545
+        - name: blockchain-ws
+          containerPort: 8546
+        - name: blockchain-metrics
+          containerPort: 9300
+        env:
+        - name: BLOCKCHAIN_NETWORKS
+          valueFrom:
+            configMapKeyRef:
+              name: quantum-core-config
+              key: quantum-threads.yml
+        - name: QUANTUM_CORE_URL
+          value: "http://quantum-core-service:8080"
+        - name: AI_THREAD_URL
+          value: "http://ai-thread-service:8081"
+        - name: BLOCKCHAIN_PRIVATE_KEYS
+          valueFrom:
+            secretKeyRef:
+              name: quantum-keys
+              key: blockchain-private-keys
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: quantum-keys
+              key: database-urls
+        - name: QUANTUM_PROOF_ENABLED
+          value: "true"
+        - name: NFT_MINTING_ENABLED
+          value: "true"
+        resources:
+          requests:
+            memory: "12Gi"
+            cpu: "6"
+          limits:
+            memory: "24Gi"
+            cpu: "12"
+        volumeMounts:
+        - name: blockchain-data
+          mountPath: /var/blockchain/data
+        - name: smart-contracts
+          mountPath: /var/blockchain/contracts
+        - name: quantum-proofs
+          mountPath: /var/blockchain/quantum-proofs
+        livenessProbe:
+          httpGet:
+            path: /blockchain/health
+            port: 8545
+          initialDelaySeconds: 60
+          periodSeconds: 30
+      - name: smart-contract-executor
+        image: quantumregistry/smart-contract-executor:v2.3.0
+        ports:
+        - name: contract-api
+          containerPort: 8083
+        env:
+        - name: CONTRACT_VERIFICATION_ENABLED
+          value: "true"
+        - name: HOTEL_VERIFICATION_CONTRACT
+          value: "0xQuantumHotelVerification"
+        - name: EXPERIENCE_NFT_CONTRACT
+          value: "0xAIExperienceNFT"
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+        volumeMounts:
+        - name: smart-contracts
+          mountPath: /var/contracts
+      volumes:
+      - name: blockchain-data
+        persistentVolumeClaim:
+          claimName: blockchain-data-pvc
+      - name: smart-contracts
+        configMap:
+          name: smart-contracts-config
+      - name: quantum-proofs
+        emptyDir:
+          medium: Memory
+          sizeLimit: 2Gi

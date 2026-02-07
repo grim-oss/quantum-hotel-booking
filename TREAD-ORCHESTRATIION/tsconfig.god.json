@@ -1,0 +1,41 @@
+// THREAD-ORCHESTRATION/tsconfig.god.json
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "types": ["quantum", "consciousness", "multiverse"],
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": true,
+    "baseUrl": ".",
+    "paths": {
+      "@quantum-thread/*": ["../../QUANTUM-CORE-THREAD/src/*"],
+      "@ai-thread/*": ["../../AI-THREAD/src/*"],
+      "@blockchain-thread/*": ["../../BLOCKCHAIN-THREAD/src/*"],
+      "@spatial-iot-thread/*": ["../../SPATIAL-IOT-THREAD/src/*"],
+      "@shared/*": ["../../SHARED/*"]
+    }
+  },
+  "include": ["src/**/*", "test/**/*"],
+  "exclude": ["node_modules", "dist"],
+  "quantumExtensions": {
+    "enableQuantumTypes": true,
+    "consciousnessTypes": true,
+    "temporalTypes": true,
+    "multiverseTypes": true
+  }
+}

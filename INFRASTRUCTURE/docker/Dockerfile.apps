@@ -1,0 +1,48 @@
+# Dockerfile.apps
+# ===============
+FROM node:20-alpine as builder
+
+WORKDIR /app
+
+# Copy dependencies
+COPY apps-thread/customer-web/package*.json ./
+COPY apps-thread/customer-web/tsconfig.json ./
+COPY apps-thread/customer-web/vite.config.ts ./
+
+# Install dependencies
+RUN npm install -g pnpm
+RUN pnpm install --frozen-lockfile
+
+# Copy source code
+COPY apps-thread/customer-web .
+
+# Build frontend
+RUN pnpm run build
+
+# Production stage
+FROM nginx:1.23-alpine
+
+# Copy built frontend
+COPY --from=builder /app/dist /usr/share/nginx/html
+
+# Copy nginx configuration
+COPY infrastructure/docker/nginx/apps.conf /etc/nginx/conf.d/default.conf
+
+# Copy SSL certificates
+COPY infrastructure/docker/ssl /etc/nginx/ssl
+
+# Create app user
+RUN addgroup -g 1001 -S app && \
+    adduser -S app -u 1001
+
+USER app
+
+# Expose port
+EXPOSE 3000
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD curl -f http://localhost:3000 || exit 1
+
+# Start nginx
+CMD ["nginx", "-g", "daemon off;"]

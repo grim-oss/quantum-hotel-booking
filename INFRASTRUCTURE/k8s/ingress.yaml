@@ -1,0 +1,82 @@
+# 14. ingress.yaml - Main ingress for external access
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quantum-hotel-ingress
+  namespace: quantum-hotel
+  annotations:
+    kubernetes.io/ingress.class: "alb"
+    alb.ingress.kubernetes.io/scheme: "internet-facing"
+    alb.ingress.kubernetes.io/target-type: "ip"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:us-east-1:123456789012:certificate/quantum-hotel"
+    alb.ingress.kubernetes.io/ssl-policy: "ELBSecurityPolicy-TLS13-1-2-2021-06"
+    alb.ingress.kubernetes.io/healthcheck-path: "/health"
+    alb.ingress.kubernetes.io/healthcheck-protocol: "HTTP"
+    alb.ingress.kubernetes.io/load-balancer-attributes: "routing.http2.enabled=true"
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-headers: "DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range,Authorization,Quantum-Auth"
+spec:
+  rules:
+  - host: "hotel.quantum-booking.com"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: apps-thread-service
+            port:
+              number: 80
+      - path: /api/v1/quantum
+        pathType: Prefix
+        backend:
+          service:
+            name: quantum-core-service
+            port:
+              number: 8080
+      - path: /api/v1/ai
+        pathType: Prefix
+        backend:
+          service:
+            name: ai-thread-service
+            port:
+              number: 8081
+      - path: /api/v1/blockchain
+        pathType: Prefix
+        backend:
+          service:
+            name: blockchain-thread-service
+            port:
+              number: 8545
+      - path: /api/v1/spatial
+        pathType: Prefix
+        backend:
+          service:
+            name: spatial-iot-thread-service
+            port:
+              number: 8084
+      - path: /admin
+        pathType: Prefix
+        backend:
+          service:
+            name: apps-thread-service
+            port:
+              number: 8086
+  - host: "ar.hotel.quantum-booking.com"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: spatial-iot-thread-service
+            port:
+              number: 9000
+  tls:
+  - hosts:
+    - "hotel.quantum-booking.com"
+    - "ar.hotel.quantum-booking.com"
+    secretName: quantum-hotel-tls

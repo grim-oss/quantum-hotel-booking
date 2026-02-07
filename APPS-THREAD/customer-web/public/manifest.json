@@ -1,0 +1,262 @@
+{
+  "name": "EVIA Quantum Hotel Booking",
+  "short_name": "EVIA Quantum",
+  "description": "World's first quantum-powered hotel booking platform with AI assistant, NFT experiences, and spatial computing",
+  "start_url": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#6366f1",
+  "categories": ["travel", "lifestyle", "technology", "quantum"],
+  "scope": "/",
+  "id": "/",
+  "dir": "auto",
+  "lang": "en-US",
+  "shortcuts": [
+    {
+      "name": "Quantum Search",
+      "short_name": "Search",
+      "description": "Search hotels using quantum algorithms",
+      "url": "/quantum-search",
+      "icons": [
+        {
+          "src": "/icons/search-quantum-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AI Assistant",
+      "short_name": "Eva AI",
+      "description": "Talk to your quantum AI assistant",
+      "url": "/ai-assistant",
+      "icons": [
+        {
+          "src": "/icons/ai-assistant-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "NFT Gallery",
+      "short_name": "NFTs",
+      "description": "View your quantum NFT experiences",
+      "url": "/nft-gallery",
+      "icons": [
+        {
+          "src": "/icons/nft-gallery-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "AR View",
+      "short_name": "AR",
+      "description": "View hotels in augmented reality",
+      "url": "/ar-view",
+      "icons": [
+        {
+          "src": "/icons/ar-view-96x96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "monochrome"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/quantum-search.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Quantum Search Interface"
+    },
+    {
+      "src": "/screenshots/ai-assistant.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "AI Assistant Mobile View"
+    },
+    {
+      "src": "/screenshots/ar-view.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Augmented Reality Hotel View"
+    },
+    {
+      "src": "/screenshots/nft-gallery.png",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "NFT Experience Gallery"
+    }
+  ],
+  "features": [
+    "Quantum Computing Integration",
+    "AI Personal Assistant",
+    "Blockchain NFT Experiences",
+    "Augmented Reality Views",
+    "Quantum Encryption",
+    "Cross-device Synchronization",
+    "Offline Functionality",
+    "Push Notifications",
+    "Biometric Authentication",
+    "Spatial Computing"
+  ],
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=com.evia.quantum.hotel",
+      "id": "com.evia.quantum.hotel"
+    },
+    {
+      "platform": "itunes",
+      "url": "https://apps.apple.com/us/app/evia-quantum-hotel/id1234567890"
+    },
+    {
+      "platform": "windows",
+      "url": "ms-windows-store://pdp/?productid=9NXYZ12345"
+    }
+  ],
+  "prefer_related_applications": false,
+  "protocol_handlers": [
+    {
+      "protocol": "web+evia",
+      "url": "/handle-protocol?type=%s"
+    },
+    {
+      "protocol": "quantum+booking",
+      "url": "/quantum-booking?data=%s"
+    }
+  ],
+  "share_target": {
+    "action": "/share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "name",
+      "text": "description",
+      "url": "link",
+      "files": [
+        {
+          "name": "quantum_data",
+          "accept": ["application/json", "application/quantum+json"]
+        }
+      ]
+    }
+  },
+  "handle_links": "preferred",
+  "launch_handler": {
+    "client_mode": ["focus-existing", "auto"]
+  },
+  "file_handlers": [
+    {
+      "action": "/import-quantum",
+      "accept": {
+        "application/quantum+json": [".quantum", ".qjson"]
+      },
+      "icons": [
+        {
+          "src": "/icons/quantum-file-64x64.png",
+          "sizes": "64x64",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "edge_side_panel": {
+    "preferred_width": 480
+  },
+  "permissions": {
+    "quantum": {
+      "superposition": true,
+      "entanglement": true,
+      "teleportation": false
+    },
+    "ai": {
+      "emotion_detection": true,
+      "memory_access": true,
+      "consciousness_simulation": false
+    },
+    "spatial": {
+      "ar": true,
+      "vr": true,
+      "hologram": false
+    }
+  },
+  "quantum_capabilities": [
+    "grover_search",
+    "quantum_fourier_transform",
+    "amplitude_estimation",
+    "lattice_cryptography",
+    "quantum_key_distribution"
+  ],
+  "version": "1.0.0",
+  "version_name": "Quantum Entanglement",
+  "developer": {
+    "name": "EVIA Quantum Technologies",
+    "url": "https://evia-quantum.com"
+  }
+}

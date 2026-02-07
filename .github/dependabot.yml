@@ -1,0 +1,167 @@
+
+version: 2
+updates:
+  # Quantum Core Dependencies
+  - package-ecosystem: "npm"
+    directory: "/quantum-core-thread"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+    groups:
+      quantum-dependencies:
+        patterns:
+          - "@qiskit/*"
+          - "quantum-*"
+          - "qiskit-*"
+        update-types: ["major", "minor", "patch"]
+    
+  # AI Thread Dependencies
+  - package-ecosystem: "npm"
+    directory: "/ai-thread"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:00"
+    groups:
+      ai-dependencies:
+        patterns:
+          - "@tensorflow/*"
+          - "@huggingface/*"
+          - "transformers"
+          - "torch*"
+        update-types: ["major", "minor", "patch"]
+  
+  # Blockchain Dependencies
+  - package-ecosystem: "npm"
+    directory: "/blockchain-thread"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+    groups:
+      blockchain-dependencies:
+        patterns:
+          - "@ethersproject/*"
+          - "ethers"
+          - "web3"
+          - "@solana/*"
+          - "@metamask/*"
+        update-types: ["major", "minor", "patch"]
+  
+  # Smart Contract Dependencies
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "wednesday"
+      time: "09:00"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+        update-types: ["major", "minor", "patch"]
+  
+  # Python AI Dependencies
+  - package-ecosystem: "pip"
+    directory: "/core-modules/ai-agents"
+    schedule:
+      interval: "weekly"
+      day: "thursday"
+      time: "09:00"
+    groups:
+      python-ai:
+        patterns:
+          - "torch"
+          - "transformers"
+          - "tensorflow"
+          - "numpy"
+        update-types: ["major", "minor", "patch"]
+  
+  # Docker Dependencies
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+      time: "09:00"
+    groups:
+      docker-images:
+        patterns:
+          - "*"
+        update-types: ["major", "minor", "patch"]
+  
+  # Terraform Dependencies
+  - package-ecosystem: "terraform"
+    directory: "/infrastructure-as-code/terraform"
+    schedule:
+      interval: "monthly"
+      day: "first monday"
+      time: "10:00"
+  
+  # Security Updates (Critical)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    groups:
+      security-updates:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+# Security Configuration
+security-updates:
+  # Automatically create PRs for security updates
+  enabled: true
+  
+  # Limit the number of open security PRs
+  open-pull-requests-limit: 10
+  
+  # Apply security labels automatically
+  labels:
+    - "security"
+    - "dependencies"
+  
+  # Assign to security team
+  assignees:
+    - "security-team"
+  
+  # Milestone for tracking
+  milestone: "Security Updates"
+
+# Vulnerability Alerts
+vulnerability-alerts:
+  enabled: true
+  
+  # Auto-dismiss low severity alerts
+  auto-dismiss-low-severity: false
+  
+  # Alert configuration
+  alert-advisories:
+    - critical
+    - high
+    - moderate
+    
+  # Alert for vulnerable functions
+  alert-code-scanning: true
+  
+  # Require review for security updates
+  require-review: true
+  
+  reviewers:
+    - "security-team"
+    - "quantum-team"
+    - "ai-team"
+  
+  # Branch protection for security updates
+  required-status-checks:
+    - "quantum-thread-check"
+    - "ai-thread-training"
+    - "security-scan"
+  
+  # Require approvals
+  required-approvals: 2

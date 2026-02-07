@@ -1,0 +1,83 @@
+# APPS-THREAD/customer-web/public/robots.txt
+# Quantum Hotel Booking - Robots Configuration
+# Generated: 2024-02-05
+# Version: Quantum-1.0
+
+User-agent: *
+Allow: /
+Allow: /api/
+Allow: /wasm/
+Allow: /locales/
+Disallow: /admin/
+Disallow: /quantum-core/
+Disallow: /entanglement-data/
+Disallow: /quantum-states/
+Disallow: /*.wasm$
+Disallow: /*.wat$
+
+# Crawl-delay for quantum endpoints
+Crawl-delay: 2
+
+# Sitemaps
+Sitemap: https://evia-quantum-hotel.com/sitemap.xml
+Sitemap: https://evia-quantum-hotel.com/sitemap-rooms.xml
+Sitemap: https://evia-quantum-hotel.com/sitemap-nft.xml
+
+# Quantum search bots
+User-agent: Googlebot-Quantum
+Allow: /quantum-search/
+Allow: /superposition/
+Crawl-delay: 5
+
+User-agent: Bingbot
+Allow: /
+Disallow: /private/
+Crawl-delay: 1
+
+# Block malicious bots
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+# Allow AI assistants
+User-agent: ChatGPT-User
+Allow: /
+Crawl-delay: 3
+
+User-agent: Bard
+Allow: /
+Crawl-delay: 3
+
+# Quantum API rate limiting
+User-agent: *
+Request-rate: 10/30  # 10 requests per 30 seconds
+
+# Host
+Host: evia-quantum-hotel.com
+
+# Quantum-specific directives
+Quantum-Allow: superposition-crawling
+Quantum-Allow: entanglement-indexing
+Quantum-Disallow: state-collapse
+Quantum-Disallow: wavefunction-measurement
+
+# Preferred quantum protocols
+Quantum-Protocol: QHTTP/2.0
+Quantum-Protocol: Entangled-API/1.0
+
+# Security headers for bots
+X-Quantum-Security: lattice-crypto-v2
+X-Quantum-Entanglement: allowed
+X-Superposition-State: observable
+
+# Contact for quantum bot issues
+Contact: quantum-bots@evia-hotel.com
+Contact-quantum: qkd://evia-hotel.com/bot-key-exchange

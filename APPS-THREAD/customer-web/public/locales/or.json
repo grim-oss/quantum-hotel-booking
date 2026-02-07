@@ -1,0 +1,82 @@
+
+{
+  "meta": {
+    "language": "Afaan Oromoo",
+    "region": "Oromia, Ethiopia",
+    "encoding": "UTF-8",
+    "rtl": false
+  },
+  "quantum": {
+    "superposition": "Gareen tokko sadarkaa adda addaa keessa jira",
+    "entanglement": "Haalaan kubayyamaa waliin walqunnaman",
+    "state": "Haala kubayyamaa",
+    "circuit": "Sirkii kubayyamaa",
+    "measurement": "Safara kubayyamaa",
+    "quantumSearch": "Barbaaduu kubayyamaa",
+    "parallelWorlds": "Addunyaa wal fakkaataa"
+  },
+  "ai": {
+    "eva": "Eva AI",
+    "assistant": "Gargaaraa kompiitaraa",
+    "personalized": "Kan dhuunfaa",
+    "emotion": "Hamtuu",
+    "memory": "Yaadannoo",
+    "wisdom": "Ogummaa",
+    "consciousness": "Sammuu"
+  },
+  "hotel": {
+    "booking": "Buufachuu mana mana",
+    "checkIn": "Galmaa'uu",
+    "checkOut": "Ba'uu",
+    "room": "Kutaa",
+    "suite": "Suutii",
+    "villa": "Villaa",
+    "penthouse": "Penthaawusii",
+    "quantumSuite": "Suutii kubayyamaa",
+    "entangledRoom": "Kuta kubayyamaa waliin walqunname"
+  },
+  "nft": {
+    "experience": "Tajajjila AI",
+    "mint": "NFT uumu",
+    "collectible": "Kan walitti qabama",
+    "provenance": "Madda",
+    "blockchain": "Blochkeenchii",
+    "quantumProof": "Mirkaneessa kubayyamaa"
+  },
+  "spatial": {
+    "ar": "Haalli gadi fageenya dabalataa",
+    "vr": "Haalli gadi fageenya wal fakkaataa",
+    "hologram": "Hoolograamii",
+    "teleport": "Fageenyatti dhiheessuu",
+    "dimension": "Dimeenshina"
+  },
+  "auth": {
+    "login": "Seenuu",
+    "signup": "Galmeessuu",
+    "quantumAuth": "Mirkaneessa kubayyamaa",
+    "biometric": "Qaamolee qaama namaa",
+    "retina": "Ija retina"
+  },
+  "common": {
+    "search": "Barbaadi",
+    "filter": "Filtoo",
+    "sort": "Walitti fiduu",
+    "bookNow": "Amma buufachi",
+    "cancel": "Dhiisi",
+    "confirm": "Mirkaneessi",
+    "loading": "Kan socho'u...",
+    "error": "Dogoggorri ta'e",
+    "success": "Milkaa'inaan oolu"
+  },
+  "time": {
+    "quantumTime": "Yeroo kubayyamaa",
+    "superpositionTime": "Yeroo adda addaa keessa jira",
+    "temporal": "Kan yeroo"
+  },
+  "currency": {
+    "nakfa": "Naqfa",
+    "birr": "Birrii",
+    "quantumToken": "Tookina kubayyamaa",
+    "nftCredit": "Kirediitii NFT"
+  }
+}

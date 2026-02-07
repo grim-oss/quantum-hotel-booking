@@ -1,0 +1,9 @@
+packages:
+  - 'QUANTUM-CORE-THREAD'
+  - 'AI-THREAD'
+  - 'BLOCKCHAIN-THREAD'
+  - 'SPATIAL-IOT-THREAD'
+  - 'APPS-THREAD/customer-web'
+  - 'APPS-THREAD/admin-dashboard'
+  - 'THREAD-ORCHESTRATION'
+  - 'SHARED'

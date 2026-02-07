@@ -1,0 +1,82 @@
+
+{
+  "meta": {
+    "language": "Af Soomaali",
+    "region": "Soomaaliya",
+    "encoding": "UTF-8",
+    "rtl": false
+  },
+  "quantum": {
+    "superposition": "Qudbada hal mar haddii xaalado kala duwan",
+    "entanglement": "Xaaladaha quantum ee isku xiran",
+    "state": "Xaalada quantum",
+    "circuit": "Wareegga quantum",
+    "measurement": "Qiyaasta quantum",
+    "quantumSearch": "Raadinta quantum",
+    "parallelWorlds": "Caalamo isku mid ah"
+  },
+  "ai": {
+    "eva": "Eva AI",
+    "assistant": "Kaalmeeyaha AI",
+    "personalized": "Shakhsi ahaaneed",
+    "emotion": "Waxgarasho",
+    "memory": "Xusuus",
+    "wisdom": "Xikmad",
+    "consciousness": "Waayo-aragnimo"
+  },
+  "hotel": {
+    "booking": "Bandhigista huteelka",
+    "checkIn": "Galitaanka",
+    "checkOut": "Ka baxitaanka",
+    "room": "Qol",
+    "suite": "Suurad",
+    "villa": "Villa",
+    "penthouse": "Penthouse",
+    "quantumSuite": "Suurad quantum",
+    "entangledRoom": "Qol quantum oo isku xiran"
+  },
+  "nft": {
+    "experience": "Khibradda AI",
+    "mint": "Abuurista NFT",
+    "collectible": "La ururin karo",
+    "provenance": "Asal ahaan",
+    "blockchain": "Blockchain",
+    "quantumProof": "Cadeynta quantum"
+  },
+  "spatial": {
+    "ar": "Xaaladda gudoonsiga dheeraadka ah",
+    "vr": "Xaaladda gudoonsiga caanka ah",
+    "hologram": "Hologram",
+    "teleport": "Wareejinta masaafada",
+    "dimension": "Qiyaas"
+  },
+  "auth": {
+    "login": "Soo gal",
+    "signup": "Saxiix",
+    "quantumAuth": "Caddaynta quantum",
+    "biometric": "Qalabka jirka",
+    "retina": "Indhaha retina"
+  },
+  "common": {
+    "search": "Raadi",
+    "filter": "Shaandhayso",
+    "sort": "Kala saar",
+    "bookNow": "Hada buug",
+    "cancel": "Jooji",
+    "confirm": "Xaqiiji",
+    "loading": "Waa la soo dejiyey...",
+    "error": "Khalad ayaa dhacay",
+    "success": "Guul ayaa lagu gaaray"
+  },
+  "time": {
+    "quantumTime": "Waqtiga quantum",
+    "superpositionTime": "Waqtiyada kala duwan ee isku jira",
+    "temporal": "Waagtiga"
+  },
+  "currency": {
+    "nakfa": "Naqfa",
+    "birr": "Birr",
+    "quantumToken": "Tokenka quantum",
+    "nftCredit": "Lacagta NFT"
+  }
+}
